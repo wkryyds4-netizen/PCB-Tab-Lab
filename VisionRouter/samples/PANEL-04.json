@@ -1,0 +1,148 @@
+{
+  "Name": "PANEL-04",
+  "Revision": 1,
+  "Width": 200,
+  "Height": 120,
+  "Marks": [
+    {
+      "X": 10,
+      "Y": 10
+    },
+    {
+      "X": 190,
+      "Y": 10
+    },
+    {
+      "X": 18,
+      "Y": 110
+    }
+  ],
+  "Features": [
+    {
+      "Id": "T01",
+      "From": {
+        "X": 54,
+        "Y": 100
+      },
+      "To": {
+        "X": 64,
+        "Y": 100
+      },
+      "Kind": "Line",
+      "Side": "Center",
+      "Center": null,
+      "Clockwise": false
+    },
+    {
+      "Id": "T02",
+      "From": {
+        "X": 54,
+        "Y": 64
+      },
+      "To": {
+        "X": 64,
+        "Y": 64
+      },
+      "Kind": "Line",
+      "Side": "Center",
+      "Center": null,
+      "Clockwise": false
+    },
+    {
+      "Id": "T03",
+      "From": {
+        "X": 136,
+        "Y": 100
+      },
+      "To": {
+        "X": 146,
+        "Y": 100
+      },
+      "Kind": "Line",
+      "Side": "Center",
+      "Center": null,
+      "Clockwise": false
+    },
+    {
+      "Id": "T04",
+      "From": {
+        "X": 136,
+        "Y": 64
+      },
+      "To": {
+        "X": 146,
+        "Y": 64
+      },
+      "Kind": "Line",
+      "Side": "Center",
+      "Center": null,
+      "Clockwise": false
+    },
+    {
+      "Id": "T05",
+      "From": {
+        "X": 54,
+        "Y": 56
+      },
+      "To": {
+        "X": 64,
+        "Y": 56
+      },
+      "Kind": "Line",
+      "Side": "Center",
+      "Center": null,
+      "Clockwise": false
+    },
+    {
+      "Id": "T06",
+      "From": {
+        "X": 54,
+        "Y": 20
+      },
+      "To": {
+        "X": 64,
+        "Y": 20
+      },
+      "Kind": "Line",
+      "Side": "Center",
+      "Center": null,
+      "Clockwise": false
+    },
+    {
+      "Id": "T07",
+      "From": {
+        "X": 136,
+        "Y": 56
+      },
+      "To": {
+        "X": 146,
+        "Y": 56
+      },
+      "Kind": "Line",
+      "Side": "Center",
+      "Center": null,
+      "Clockwise": false
+    },
+    {
+      "Id": "T08",
+      "From": {
+        "X": 136,
+        "Y": 20
+      },
+      "To": {
+        "X": 146,
+        "Y": 20
+      },
+      "Kind": "Line",
+      "Side": "Center",
+      "Center": null,
+      "Clockwise": false
+    }
+  ],
+  "ToolDiameter": 1.6,
+  "Feed": 30,
+  "CutZ": -1.8,
+  "ClearanceZ": 8,
+  "Obstacles": [],
+  "SchemaVersion": 1
+}

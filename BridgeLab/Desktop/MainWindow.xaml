@@ -1,0 +1,169 @@
+<Window x:Class="BridgeLab.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:BridgeLab"
+ Title="BridgeLab · 连接筋视觉实验室" Width="1460" Height="925" MinWidth="1090" MinHeight="710" WindowStartupLocation="CenterScreen"
+ UseLayoutRounding="True" FontFamily="Microsoft YaHei UI" FontSize="13" Background="#EEF2F5" Foreground="#172B3D">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="#263E50"/><Setter Property="Background" Value="#FFFFFF"/><Setter Property="BorderBrush" Value="#D6E0E6"/>
+   <Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="12,7"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" CornerRadius="6">
+    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+   </Border><ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#12AA92"/><Setter TargetName="Bd" Property="Opacity" Value=".84"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="Bd" Property="Opacity" Value=".62"/></Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Bd" Property="Opacity" Value=".45"/></Trigger>
+   </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="Button" x:Key="Primary" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#087E71"/><Setter Property="BorderBrush" Value="#087E71"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style TargetType="TextBlock" x:Key="Label"><Setter Property="Foreground" Value="#52687A"/><Setter Property="Margin" Value="0,12,0,6"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style TargetType="TextBlock" x:Key="Head"><Setter Property="FontSize" Value="15"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+  <Style TargetType="TextBox"><Setter Property="BorderBrush" Value="#CEDAE2"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="7,5"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="FontSize" Value="14"/></Style>
+  <Style TargetType="ComboBox"><Setter Property="Height" Value="32"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Padding" Value="6,3"/><Setter Property="BorderBrush" Value="#CEDAE2"/><Setter Property="Background" Value="#FCFDFE"/></Style>
+  <Style TargetType="RadioButton"><Setter Property="Cursor" Value="Hand"/><Setter Property="Template"><Setter.Value>
+   <ControlTemplate TargetType="RadioButton"><Border Name="Tab" CornerRadius="5" Padding="5,7" Background="Transparent"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tab" Property="Background" Value="#E9EFF2"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Tab" Property="Background" Value="#DCF4EF"/><Setter Property="Foreground" Value="#056E62"/><Setter Property="FontWeight" Value="Bold"/></Trigger></ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter></Style>
+  <Style TargetType="Separator"><Setter Property="Margin" Value="0,16"/><Setter Property="Background" Value="#DFE6EB"/></Style>
+ </Window.Resources>
+ <Grid Name="Root" Background="#EEF2F5">
+  <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition/><RowDefinition Height="35"/></Grid.RowDefinitions>
+  <Border Background="#102334" Padding="20,0"><DockPanel>
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Border Background="#32D5AF" CornerRadius="9" Width="34" Height="34" Margin="0,0,11,0">
+     <Path Fill="#102334" Stretch="Uniform" Margin="6" Data="M 0,3 H 9 V 9 H 0 Z M 13,3 H 22 V 9 H 13 Z M 0,13 H 9 V 19 H 0 Z M 13,13 H 22 V 19 H 13 Z M 9,9 H 13 V 13 H 9 Z"/>
+    </Border>
+    <TextBlock Text="BridgeLab" FontFamily="Segoe UI" FontWeight="Bold" FontSize="23" Foreground="White" VerticalAlignment="Center"/>
+    <TextBlock Text="连接筋视觉实验室" FontSize="15" Foreground="#D3E4EE" VerticalAlignment="Center" Margin="16,2,14,0"/>
+    <TextBlock Text="0.1" Foreground="#88A8BC" FontFamily="Consolas" VerticalAlignment="Center"/>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+    <TextBlock Foreground="#9CB4C5" Text="离线验证  /  无设备连接" VerticalAlignment="Center" Margin="0,0,24,0"/>
+    <Button Name="Help" Content="使用说明" Background="#1D3549" BorderBrush="#345066" Foreground="White"/>
+    <Button Name="Open" Content="导入照片…" Background="#1D3549" BorderBrush="#345066" Foreground="White" Margin="9,0"/>
+    <Button Name="Export" Content="导出记录…" Background="#66E4C5" BorderBrush="#66E4C5" Foreground="#12383A" FontWeight="Bold"/>
+   </StackPanel>
+  </DockPanel></Border>
+  <Grid Grid.Row="1" Margin="12,12,12,6">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="231"/><ColumnDefinition/><ColumnDefinition Width="287"/></Grid.ColumnDefinitions>
+   <Border CornerRadius="9" Background="White" BorderThickness="1" BorderBrush="#DFE6EC">
+   <DockPanel LastChildFill="True">
+    <Button DockPanel.Dock="Bottom" Name="Run" Style="{StaticResource Primary}" Content="运行分析    F5" Height="41" Margin="14,7,14,14" FontSize="14"/>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel Name="Params" Margin="15,16,15,8">
+     <TextBlock Text="图像来源" Style="{StaticResource Head}"/>
+     <ComboBox Name="Sample" Margin="0,12,0,7" FontSize="12"/>
+     <Button Name="OpenSet" Content="载入实拍目录…" Padding="4,4" FontSize="12" Margin="0,0,0,4" ToolTip="选择含多个样本子目录的 real 文件夹，自动读取照片与参考点。"/>
+     <TextBlock Name="FileLabel" TextTrimming="CharacterEllipsis" Foreground="#536879" FontSize="12" Margin="0,1,0,2"/>
+     <TextBlock Style="{StaticResource Label}" Text="拍摄条件"/>
+     <ComboBox Name="Mode" SelectedIndex="0"><ComboBoxItem Content="单张顶光"/><ComboBoxItem Content="漫射 + 四向斜光"/><ComboBoxItem Content="背光透射"/></ComboBox>
+     <UniformGrid Name="Directions" Columns="2" Margin="0,7,0,0" Visibility="Collapsed">
+      <Button Name="LeftImg" Tag="left" Margin="1" Padding="3,6"/><Button Name="RightImg" Tag="right" Margin="1" Padding="3,6"/>
+      <Button Name="UpImg" Tag="top" Margin="1" Padding="3,6"/><Button Name="DownImg" Tag="bottom" Margin="1" Padding="3,6"/>
+     </UniformGrid>
+     <TextBlock Name="ModeHint" TextWrapping="Wrap" Foreground="#617788" FontSize="12" LineHeight="18" Margin="0,7,0,0"/>
+     <Separator/>
+     <TextBlock Text="检测参数" Style="{StaticResource Head}"/>
+     <DockPanel Margin="0,12,0,4"><TextBlock Text="分割灵敏度" Foreground="#52687A" FontSize="12"/>
+      <TextBlock Text="{Binding ElementName=Sense,Path=Value}" FontFamily="Consolas" HorizontalAlignment="Right" Foreground="#087E71"/></DockPanel>
+     <Slider Name="Sense" Minimum="-30" Maximum="30" TickFrequency="1" IsSnapToTickEnabled="True"/>
+     <CheckBox Name="LargeGaps" IsChecked="True" Margin="0,9,0,0" Content="补查大亮开口" ToolTip="仅顶光。开口窄颈作为待查线索，永不生成刀心。"/>
+     <TextBlock Text="最大净跨度  /  px  ·  0 自动" Style="{StaticResource Label}"/>
+     <TextBox Name="MaxGap" Text="0"/>
+     <TextBlock Text="图像尺度  /  mm/px  ·  0 未标定" Style="{StaticResource Label}"/>
+     <TextBox Name="Scale" Text="0"/>
+     <TextBlock Text="已知长度  /  mm" Style="{StaticResource Label}"/>
+     <DockPanel><Button Name="PickScale" DockPanel.Dock="Right" Content="两点标定" Padding="8,5" Margin="6,0,0,0"/><TextBox Name="Length" Text="10"/></DockPanel>
+     <TextBlock Text="铣刀直径  /  mm" Style="{StaticResource Label}"/>
+     <TextBox Name="ToolSize" Text="1.6"/>
+     <Separator/>
+     <TextBlock Text="验证参考" Style="{StaticResource Head}"/>
+     <CheckBox Name="ShowTruth" Content="叠加参考点" Margin="0,12,0,6" VerticalContentAlignment="Center"/>
+     <CheckBox Name="Whole" Content="全图已标完" Margin="0,0,0,7" VerticalContentAlignment="Center" ToolTip="只有全图标注才统计多报。手动增删后默认恢复局部标注。"/>
+     <TextBlock Name="Metrics" TextWrapping="Wrap" FontSize="12" LineHeight="19" Foreground="#3E6170"/>
+     <Button Name="EditTruth" Content="标注参考点" Margin="0,8,0,0" Padding="5,5"/>
+     <UniformGrid Rows="1" Margin="0,6,0,0"><Button Name="LoadTruth" Content="读取标注" Margin="0,0,3,0" Padding="4,5"/><Button Name="SaveTruth" Content="保存标注" Margin="3,0,0,0" Padding="4,5"/></UniformGrid>
+    </StackPanel></ScrollViewer>
+   </DockPanel></Border>
+   <Grid Grid.Column="1" Margin="11,0">
+    <Grid.RowDefinitions><RowDefinition Height="48"/><RowDefinition/><RowDefinition Height="40"/><RowDefinition Height="54"/></Grid.RowDefinitions>
+    <Border Background="White" CornerRadius="9,9,0,0" Padding="8,7">
+     <UniformGrid Rows="1" Name="Layers">
+      <RadioButton Content="原图" Tag="0"/><RadioButton Content="响应" Tag="1"/><RadioButton Content="铣槽" Tag="2"/>
+      <RadioButton Content="骨架" Tag="3"/><RadioButton Content="连接筋" Tag="4" IsChecked="True"/><RadioButton Content="板边" Tag="5"/><RadioButton Content="刀心" Tag="6"/><RadioButton Content="亮开口" Tag="7"/>
+     </UniformGrid>
+    </Border>
+    <Grid Grid.Row="1" ClipToBounds="True">
+     <l:Viewer x:Name="Scene" Cursor="Cross"/>
+     <Border HorizontalAlignment="Left" VerticalAlignment="Top" Background="#EB132D40" CornerRadius="4" Margin="9" Padding="8,4" IsHitTestVisible="False">
+      <TextBlock Name="Coordinates" Foreground="#BDD9E4" FontSize="11" FontFamily="Consolas"/>
+     </Border>
+     <Border HorizontalAlignment="Center" VerticalAlignment="Bottom" Visibility="Collapsed" Name="HintStrip" Background="#F4B441" CornerRadius="5" Padding="12,6" Margin="10" IsHitTestVisible="False">
+      <TextBlock Name="Hint" TextWrapping="Wrap"/>
+     </Border>
+     <Border Name="Loading" Background="#AD0B1D2B" Visibility="Collapsed">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+       <TextBlock Foreground="White" Text="正在分析图像" FontSize="17" HorizontalAlignment="Center"/>
+       <ProgressBar IsIndeterminate="True" Height="3" Background="#326070" Foreground="#64F8CC" Width="145" Margin="0,14"/>
+      </StackPanel>
+     </Border>
+    </Grid>
+    <Border Grid.Row="2" Background="#1B3142" CornerRadius="0,0,9,9" Padding="10,0">
+     <DockPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+       <Button Name="Minus" Content="−" Padding="8,1"/><TextBlock Name="Magnify" Foreground="#DCEBF1" Width="52" TextAlignment="Center" VerticalAlignment="Center" FontFamily="Consolas"/>
+       <Button Name="Plus" Content="+" Padding="8,1"/><Button Name="Fit" Content="适配" Padding="8,2" Margin="7,0,0,0" FontSize="12"/>
+      </StackPanel>
+      <TextBlock Name="Legend" Foreground="#DFEDF3" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+    </Border>
+    <Border Grid.Row="3" Background="White" Margin="0,9,0,0" CornerRadius="7" Padding="10,0">
+     <DockPanel>
+      <Button Name="Details" Content="分析详情" FontSize="12" Padding="8,4" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+      <CheckBox Name="Loose" DockPanel.Dock="Left" Content="未配对端点" IsChecked="True" FontSize="12" VerticalContentAlignment="Center" Margin="0,0,12,0"/>
+      <TextBlock Name="Stats" Foreground="#52697A" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+     </DockPanel>
+    </Border>
+   </Grid>
+   <Border Grid.Column="2" Background="White" CornerRadius="9" BorderThickness="1" BorderBrush="#DFE6EC" Padding="13">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition MinHeight="77"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <StackPanel>
+      <DockPanel Margin="1,2,1,10"><TextBlock Text="候选复核" Style="{StaticResource Head}"/><TextBlock Name="CountText" FontWeight="SemiBold" Foreground="#087E71" HorizontalAlignment="Right"/></DockPanel>
+      <Border Background="#F1F5F8" Padding="7" CornerRadius="4">
+       <StackPanel Orientation="Horizontal" TextBlock.FontSize="11" TextBlock.Foreground="#556F80"><TextBlock Text="编号" Width="49"/><TextBlock Text="类型" Width="60"/><TextBlock Text="评分" Width="50"/><TextBlock Text="复核结果"/></StackPanel>
+      </Border>
+     </StackPanel>
+     <ListBox Grid.Row="1" Name="List" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" Margin="0,4,0,4" FontSize="12">
+      <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="Padding" Value="6,7"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Template"><Setter.Value>
+       <ControlTemplate TargetType="ListBoxItem">
+        <Border Name="Line" CornerRadius="4" Padding="{TemplateBinding Padding}" Background="White"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Line" Property="Background" Value="#F0F4F8"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="Line" Property="Background" Value="#D7F2EC"/></Trigger></ControlTemplate.Triggers>
+       </ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
+      <ListBox.ItemTemplate><DataTemplate>
+       <StackPanel Orientation="Horizontal">
+        <TextBlock Width="49" Text="{Binding Id}" FontWeight="SemiBold"/><TextBlock Width="60" Text="{Binding Tag}"/>
+        <TextBlock Width="50" Text="{Binding Grade}" Foreground="{Binding GradeColor}"/><TextBlock Text="{Binding Review}"/>
+       </StackPanel>
+      </DataTemplate></ListBox.ItemTemplate>
+     </ListBox>
+     <Grid Grid.Row="2" Margin="0,5,0,0">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,8"><Button Name="Locate" Content="放大定位" DockPanel.Dock="Right" Padding="7,3" FontSize="12"/><TextBlock Name="TitleLine" FontWeight="Bold" VerticalAlignment="Center"/></DockPanel>
+      <l:Viewer Grid.Row="1" x:Name="Loupe" Height="130"/>
+      <TextBlock Grid.Row="2" Name="Detail" Margin="0,8" FontSize="12" Foreground="#435C6F" TextWrapping="Wrap" LineHeight="18" MaxHeight="75" TextTrimming="CharacterEllipsis"/>
+     </Grid>
+     <StackPanel Grid.Row="3">
+      <ComboBox Name="Decision"/>
+      <TextBlock Text="蓝色 − 侧  /  橙色 + 侧   ·   虚线为刀心" Foreground="#486579" FontSize="12" Margin="0,7,0,0"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="18,0">
+   <TextBlock Name="Dimensions" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#506878" FontSize="12"/>
+   <TextBlock Name="Status" Text="准备就绪" Foreground="#476173" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,0,10,0"/>
+  </DockPanel>
+ </Grid>
+</Window>

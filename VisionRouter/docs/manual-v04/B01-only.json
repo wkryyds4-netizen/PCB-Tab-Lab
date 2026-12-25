@@ -1,0 +1,14 @@
+{
+  "SchemaVersion": 1,
+  "Source": "PANEL-04 B01 training",
+  "BoardName": "PANEL-04",
+  "Width": 200, "Height": 120,
+  "Unit": "mm", "Origin": "LowerLeft",
+  "XAxis": "Right", "YAxis": "Up",
+  "Candidates": [{
+    "Id": "B01",
+    "From": {"X": 22, "Y": 78},
+    "To": {"X": 22, "Y": 86},
+    "Confidence": 0.98
+  }]
+}

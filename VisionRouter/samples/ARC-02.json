@@ -1,0 +1,103 @@
+{
+  "Name": "ARC-02",
+  "Revision": 1,
+  "Width": 200,
+  "Height": 120,
+  "Marks": [
+    {
+      "X": 10,
+      "Y": 10
+    },
+    {
+      "X": 190,
+      "Y": 10
+    },
+    {
+      "X": 18,
+      "Y": 110
+    }
+  ],
+  "Features": [
+    {
+      "Id": "A01",
+      "From": {
+        "X": 38,
+        "Y": 72
+      },
+      "To": {
+        "X": 82,
+        "Y": 72
+      },
+      "Kind": "Arc",
+      "Side": "KeepRight",
+      "Center": {
+        "X": 60,
+        "Y": 72
+      },
+      "Clockwise": true
+    },
+    {
+      "Id": "A02",
+      "From": {
+        "X": 118,
+        "Y": 72
+      },
+      "To": {
+        "X": 162,
+        "Y": 72
+      },
+      "Kind": "Arc",
+      "Side": "KeepRight",
+      "Center": {
+        "X": 140,
+        "Y": 72
+      },
+      "Clockwise": true
+    },
+    {
+      "Id": "L03",
+      "From": {
+        "X": 36,
+        "Y": 44
+      },
+      "To": {
+        "X": 84,
+        "Y": 44
+      },
+      "Kind": "Line",
+      "Side": "KeepLeft",
+      "Center": null,
+      "Clockwise": false
+    },
+    {
+      "Id": "L04",
+      "From": {
+        "X": 116,
+        "Y": 44
+      },
+      "To": {
+        "X": 164,
+        "Y": 44
+      },
+      "Kind": "Line",
+      "Side": "KeepLeft",
+      "Center": null,
+      "Clockwise": false
+    }
+  ],
+  "ToolDiameter": 1.6,
+  "Feed": 30,
+  "CutZ": -1.8,
+  "ClearanceZ": 8,
+  "Obstacles": [
+    {
+      "Id": "Clamp",
+      "X": 94,
+      "Y": 48,
+      "Width": 12,
+      "Height": 42,
+      "TopZ": 5
+    }
+  ],
+  "SchemaVersion": 1
+}

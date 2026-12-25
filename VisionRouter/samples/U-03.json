@@ -1,0 +1,83 @@
+{
+  "Name": "U-03",
+  "Revision": 1,
+  "Width": 200,
+  "Height": 120,
+  "Marks": [
+    {
+      "X": 10,
+      "Y": 10
+    },
+    {
+      "X": 190,
+      "Y": 10
+    },
+    {
+      "X": 18,
+      "Y": 110
+    }
+  ],
+  "Features": [
+    {
+      "Id": "U01",
+      "From": {
+        "X": 30,
+        "Y": 95
+      },
+      "To": {
+        "X": 70,
+        "Y": 95
+      },
+      "Kind": "UShape",
+      "Side": "Center",
+      "Center": {
+        "X": 57,
+        "Y": 40
+      },
+      "Clockwise": false
+    },
+    {
+      "Id": "U02",
+      "From": {
+        "X": 95,
+        "Y": 25
+      },
+      "To": {
+        "X": 125,
+        "Y": 25
+      },
+      "Kind": "UShape",
+      "Side": "Center",
+      "Center": {
+        "X": 110,
+        "Y": 75
+      },
+      "Clockwise": false
+    },
+    {
+      "Id": "U03",
+      "From": {
+        "X": 180,
+        "Y": 90
+      },
+      "To": {
+        "X": 180,
+        "Y": 50
+      },
+      "Kind": "UShape",
+      "Side": "Center",
+      "Center": {
+        "X": 140,
+        "Y": 70
+      },
+      "Clockwise": false
+    }
+  ],
+  "ToolDiameter": 2,
+  "Feed": 30,
+  "CutZ": -0.4,
+  "ClearanceZ": 8,
+  "Obstacles": [],
+  "SchemaVersion": 1,
+  "Tool": "UGroove"
+}

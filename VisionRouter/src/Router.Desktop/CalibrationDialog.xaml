@@ -1,0 +1,125 @@
+<Window x:Class="Router.Desktop.CalibrationDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="定位标定 · 离线仿真" Width="1036" Height="708" MinWidth="780" MinHeight="520"
+        WindowStartupLocation="CenterOwner" FontFamily="Microsoft YaHei UI" FontSize="15"
+        TextOptions.TextFormattingMode="Display" Background="#EDF2F8" Foreground="#152842">
+    <Window.Resources>
+        <ResourceDictionary Source="Theme.xaml"/>
+    </Window.Resources>
+    <Viewbox Stretch="Uniform">
+        <Grid x:Name="CalibrationSurface" Width="1016" Height="656" Background="#EDF2F8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="68"/><RowDefinition/><RowDefinition Height="86"/>
+            </Grid.RowDefinitions>
+            <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="24,0">
+                <DockPanel>
+                    <Path Style="{StaticResource Icon}" Data="{StaticResource Target}" Width="23" Height="23"/>
+                    <TextBlock Text="定位标定" Style="{StaticResource Hdr}" FontSize="21"/>
+                    <TextBlock x:Name="Job" Style="{StaticResource Small}" Margin="24,0" MaxWidth="510"/>
+                    <TextBlock HorizontalAlignment="Right" Text="随动相机    /    仅仿真" Foreground="{StaticResource Brand}"/>
+                </DockPanel>
+            </Border>
+            <Grid Grid.Row="1" Margin="20,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="440"/><ColumnDefinition Width="16"/><ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Pane}" Padding="22,16">
+                    <StackPanel>
+                        <DockPanel Height="44">
+                            <Button DockPanel.Dock="Right" x:Name="ResetDefaults" Click="ResetClick" Content="恢复默认值"
+                                    Style="{StaticResource Flat}" Tag="{StaticResource Restart}" Foreground="{StaticResource Brand}"/>
+                            <TextBlock Text="相机与刀轴" Style="{StaticResource Hdr}"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Small}" Text="定位帧以像素中心 (64, 64) 为原点，行向下，列向右。" Margin="0,2,0,18"/>
+                        <UniformGrid Columns="2" Rows="1">
+                            <StackPanel Margin="0,0,7,0">
+                                <TextBlock Style="{StaticResource Field}" Text="像素比例  /  mm/px"/>
+                                <TextBox x:Name="PixelScale" AutomationProperties.Name="像素比例" TextChanged="ParameterChanged"/>
+                            </StackPanel>
+                            <StackPanel Margin="7,0,0,0">
+                                <TextBlock Style="{StaticResource Field}" Text="相机安装角  /  °"/>
+                                <TextBox x:Name="CameraAngle" AutomationProperties.Name="相机安装角" TextChanged="ParameterChanged"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <TextBlock Text="先翻转图像 Y，再按逆时针正角转换到滑台方向。" Margin="0,10,0,14" Style="{StaticResource Small}"/>
+                        <Border Style="{StaticResource Divider}"/>
+                        <TextBlock Text="从滑台原点量起的偏置" Style="{StaticResource Step}" Margin="0,16,0,12"/>
+                        <UniformGrid Columns="2" Rows="2">
+                            <StackPanel Margin="0,0,7,14">
+                                <TextBlock Style="{StaticResource Field}" Text="相机 X  /  mm"/>
+                                <TextBox x:Name="CameraX" AutomationProperties.Name="相机 X 偏置" TextChanged="ParameterChanged"/>
+                            </StackPanel>
+                            <StackPanel Margin="7,0,0,14">
+                                <TextBlock Style="{StaticResource Field}" Text="相机 Y  /  mm"/>
+                                <TextBox x:Name="CameraY" AutomationProperties.Name="相机 Y 偏置" TextChanged="ParameterChanged"/>
+                            </StackPanel>
+                            <StackPanel Margin="0,0,7,14">
+                                <TextBlock Style="{StaticResource Field}" Text="刀轴 X  /  mm"/>
+                                <TextBox x:Name="ToolX" AutomationProperties.Name="刀轴 X 偏置" TextChanged="ParameterChanged"/>
+                            </StackPanel>
+                            <StackPanel Margin="7,0,0,14">
+                                <TextBlock Style="{StaticResource Field}" Text="刀轴 Y  /  mm"/>
+                                <TextBox x:Name="ToolY" AutomationProperties.Name="刀轴 Y 偏置" TextChanged="ParameterChanged"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <TextBlock Text="这些参数只影响定位与滑台目标。&#10;整板照片请在视觉编程窗口单独定标。"
+                                   TextWrapping="Wrap" LineHeight="21" Style="{StaticResource Small}"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Pane}" Padding="22,18">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="34"/><RowDefinition Height="162"/><RowDefinition Height="46"/>
+                            <RowDefinition Height="142"/><RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <DockPanel>
+                            <TextBlock Text="三点定位预检" Style="{StaticResource Hdr}"/>
+                            <TextBlock Text="合成帧  ·  128 × 128 px" Style="{StaticResource Small}" HorizontalAlignment="Right"/>
+                        </DockPanel>
+                        <UniformGrid Grid.Row="1" Columns="3" Margin="-4,8">
+                            <Border Margin="4,0" Background="#172D48" CornerRadius="6" Padding="8">
+                                <Image x:Name="FrameA" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                            </Border>
+                            <Border Margin="4,0" Background="#172D48" CornerRadius="6" Padding="8">
+                                <Image x:Name="FrameB" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                            </Border>
+                            <Border Margin="4,0" Background="#172D48" CornerRadius="6" Padding="8">
+                                <Image x:Name="FrameC" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                            </Border>
+                        </UniformGrid>
+                        <UniformGrid Grid.Row="2" Columns="3" Margin="0,0,0,10">
+                            <TextBlock x:Name="SpotA" HorizontalAlignment="Center" Style="{StaticResource Small}"/>
+                            <TextBlock x:Name="SpotB" HorizontalAlignment="Center" Style="{StaticResource Small}"/>
+                            <TextBlock x:Name="SpotC" HorizontalAlignment="Center" Style="{StaticResource Small}"/>
+                        </UniformGrid>
+                        <Border Grid.Row="3" Style="{StaticResource Readout}" Padding="16,10">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="140"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource Small}" Text="旋转 / C 点误差"/>
+                                <TextBlock Grid.Column="1" x:Name="FitReadout" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Brand}"/>
+                                <TextBlock Grid.Row="1" Style="{StaticResource Small}" Text="板位平移  /  mm"/>
+                                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="Translation" FontSize="16"/>
+                                <TextBlock Grid.Row="2" Style="{StaticResource Small}" Text="首刀滑台目标  /  mm"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="SlideTarget" FontSize="16"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock Grid.Row="4" Style="{StaticResource Small}" TextWrapping="Wrap" LineHeight="21"
+                                   Text="C 点误差上限 0.05 mm。请独立核对首刀目标。&#10;相机或刀轴的整体偏移可能不会改变 C 点误差。"/>
+                    </Grid>
+                </Border>
+            </Grid>
+            <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="22,0">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Content="取消" Width="106" Height="46" IsCancel="True" Margin="0,0,12,0"/>
+                        <Button x:Name="ApplyCalibration" Content="返回配方草稿" Style="{StaticResource Primary}" Tag="{StaticResource Check}"
+                                Width="176" Height="46" IsEnabled="False" Click="ApplyClick"/>
+                    </StackPanel>
+                    <TextBlock x:Name="ValidationStatus" TextWrapping="Wrap" Margin="0,0,16,0" FontSize="15" LineHeight="22"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Viewbox>
+</Window>

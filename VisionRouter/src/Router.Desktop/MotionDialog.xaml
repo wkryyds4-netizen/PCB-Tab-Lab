@@ -1,0 +1,177 @@
+<Window x:Class="Router.Desktop.MotionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="手动运动 · 离线仿真" Width="980" Height="666" MinWidth="718" MinHeight="490"
+        WindowStartupLocation="CenterOwner" Background="#EDF2F8" FontFamily="Microsoft YaHei UI"
+        Foreground="#152842" TextOptions.TextFormattingMode="Display" Closing="CheckClosing" KeyDown="WindowKeyDown">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Style x:Key="Jog" TargetType="Button" BasedOn="{StaticResource Secondary}">
+                <Setter Property="FontSize" Value="20"/>
+                <Setter Property="Height" Value="54"/>
+                <Setter Property="Margin" Value="4,0"/>
+                <Setter Property="Padding" Value="0"/>
+            </Style>
+            <Style x:Key="StepChoice" TargetType="RadioButton">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Margin" Value="3,0"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Border x:Name="Tile" BorderThickness="1" BorderBrush="#CDD9E8" CornerRadius="6" Background="#FFFFFF">
+                                <TextBlock x:Name="Label" Text="{TemplateBinding Content}" HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Tile" Property="Background" Value="#EAF2FF"/>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Tile" Property="Background" Value="{StaticResource Brand}"/>
+                                    <Setter TargetName="Tile" Property="BorderBrush" Value="{StaticResource Brand}"/>
+                                    <Setter TargetName="Label" Property="Foreground" Value="White"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                    <Setter TargetName="Tile" Property="BorderBrush" Value="#102A4F"/>
+                                    <Setter TargetName="Tile" Property="BorderThickness" Value="2"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style x:Key="Signal" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Viewbox Stretch="Uniform">
+        <Grid x:Name="MotionSurface" Width="960" Height="620" Background="#EDF2F8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="68"/><RowDefinition/><RowDefinition Height="84"/>
+            </Grid.RowDefinitions>
+            <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="24,0">
+                <Grid>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource Target}" Style="{StaticResource Icon}" Width="24" Height="24"/>
+                        <TextBlock Text="手动运动" Style="{StaticResource Hdr}" FontSize="22"/>
+                        <TextBlock Text="空台仿真  /  三轴定步点动" Margin="22,0" Foreground="{StaticResource Sub}"/>
+                    </StackPanel>
+                    <Border HorizontalAlignment="Right" Background="#EAF2FF" Padding="14,7" CornerRadius="6" VerticalAlignment="Center">
+                        <TextBlock Text="仅仿真 · 无硬件输出" Foreground="#174CBE" FontWeight="SemiBold"/>
+                    </Border>
+                </Grid>
+            </Border>
+            <Grid Grid.Row="1" Margin="20,16" x:Name="Controls">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="546"/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Pane}" Padding="20,14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="37"/><RowDefinition Height="60"/>
+                            <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition Height="36"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="点动步距" Style="{StaticResource Hdr}"/>
+                        <TextBlock Text="单位 mm  ·  每次点击移动一步" Style="{StaticResource Small}" HorizontalAlignment="Right"/>
+                        <UniformGrid Grid.Row="1" Rows="1" Margin="-3,6,-3,8" x:Name="Steps">
+                            <RadioButton Style="{StaticResource StepChoice}" x:Name="Step001" Content="0.01"/>
+                            <RadioButton Style="{StaticResource StepChoice}" x:Name="Step01" Content="0.1"/>
+                            <RadioButton Style="{StaticResource StepChoice}" x:Name="Step1" Content="1" IsChecked="True"/>
+                            <RadioButton Style="{StaticResource StepChoice}" x:Name="Step5" Content="5"/>
+                            <RadioButton Style="{StaticResource StepChoice}" x:Name="Step10" Content="10"/>
+                        </UniformGrid>
+                            <Grid Grid.Row="2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="42"/><ColumnDefinition Width="116"/><ColumnDefinition/>
+                                    <ColumnDefinition Width="80"/><ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="X" FontSize="25" FontWeight="SemiBold" Foreground="{StaticResource Brand}"/>
+                                <TextBlock Grid.Column="1" x:Name="XValue" FontSize="25" FontFamily="Consolas" FontWeight="Bold"/>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <ProgressBar x:Name="XBar" Minimum="0" Maximum="320" Height="7" Foreground="#3978F4" Background="#E3EAF4" BorderThickness="0"/>
+                                    <Grid Margin="0,6,0,0">
+                                        <TextBlock Text="0" Style="{StaticResource Small}"/>
+                                        <TextBlock Text="320" Style="{StaticResource Small}" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+                                <Button x:Name="XMinus" Grid.Column="3" Style="{StaticResource Jog}" CommandParameter="X-" Click="JogClick" Content="X −" AutomationProperties.Name="X 轴负向点动"/>
+                                <Button x:Name="XPlus" Grid.Column="4" Style="{StaticResource Jog}" CommandParameter="X+" Click="JogClick" Content="X +" AutomationProperties.Name="X 轴正向点动"/>
+                            </Grid>
+                            <Grid Grid.Row="3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="42"/><ColumnDefinition Width="116"/><ColumnDefinition/>
+                                    <ColumnDefinition Width="80"/><ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Y" FontSize="25" FontWeight="SemiBold" Foreground="{StaticResource Brand}"/>
+                                <TextBlock Grid.Column="1" x:Name="YValue" FontSize="25" FontFamily="Consolas" FontWeight="Bold"/>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <ProgressBar x:Name="YBar" Minimum="0" Maximum="220" Height="7" Foreground="#3978F4" Background="#E3EAF4" BorderThickness="0"/>
+                                    <Grid Margin="0,6,0,0">
+                                        <TextBlock Text="0" Style="{StaticResource Small}"/>
+                                        <TextBlock Text="220" Style="{StaticResource Small}" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+                                <Button x:Name="YMinus" Grid.Column="3" Style="{StaticResource Jog}" CommandParameter="Y-" Click="JogClick" Content="Y −" AutomationProperties.Name="Y 轴负向点动"/>
+                                <Button x:Name="YPlus" Grid.Column="4" Style="{StaticResource Jog}" CommandParameter="Y+" Click="JogClick" Content="Y +" AutomationProperties.Name="Y 轴正向点动"/>
+                            </Grid>
+                            <Grid Grid.Row="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="42"/><ColumnDefinition Width="116"/><ColumnDefinition/>
+                                    <ColumnDefinition Width="80"/><ColumnDefinition Width="80"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Z" FontSize="25" FontWeight="SemiBold" Foreground="{StaticResource Brand}"/>
+                                <TextBlock Grid.Column="1" x:Name="ZValue" FontSize="25" FontFamily="Consolas" FontWeight="Bold"/>
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="0,0,16,0">
+                                    <ProgressBar x:Name="ZBar" Minimum="-5" Maximum="30" Height="7" Foreground="#3978F4" Background="#E3EAF4" BorderThickness="0"/>
+                                    <Grid Margin="0,6,0,0">
+                                        <TextBlock Text="-5" Style="{StaticResource Small}"/>
+                                        <TextBlock Text="30" Style="{StaticResource Small}" HorizontalAlignment="Right"/>
+                                    </Grid>
+                                </StackPanel>
+                                <Button x:Name="ZMinus" Grid.Column="3" Style="{StaticResource Jog}" CommandParameter="Z-" Click="JogClick" Content="Z −" AutomationProperties.Name="Z 轴负向点动"/>
+                                <Button x:Name="ZPlus" Grid.Column="4" Style="{StaticResource Jog}" CommandParameter="Z+" Click="JogClick" Content="Z +" AutomationProperties.Name="Z 轴正向点动"/>
+                            </Grid>
+                        <Border Grid.Row="2" Style="{StaticResource Divider}"/>
+                        <Border Grid.Row="3" Style="{StaticResource Divider}"/>
+                        <TextBlock Grid.Row="5" Text="横移及自动启动前，Z 轴需升至 8 mm 或以上。" Style="{StaticResource Small}"/>
+                    </Grid>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource Pane}" Padding="20,14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="37"/><RowDefinition Height="124"/><RowDefinition Height="68"/>
+                            <RowDefinition Height="42"/><RowDefinition Height="56"/><RowDefinition Height="56"/><RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="运动许可" Style="{StaticResource Hdr}"/>
+                        <TextBlock x:Name="StartStatus" Style="{StaticResource Signal}"/>
+                        <Border Grid.Row="1" Style="{StaticResource Readout}" Padding="14,6" Margin="0,6,0,0">
+                            <UniformGrid Rows="3">
+                                <Grid><TextBlock Text="工艺许可"/><TextBlock x:Name="PermitState" Style="{StaticResource Signal}"/></Grid>
+                                <Grid><TextBlock Text="轴参考"/><TextBlock x:Name="HomeState" Style="{StaticResource Signal}"/></Grid>
+                                <Grid><TextBlock Text="手动净空"/><TextBlock x:Name="ClearanceState" Style="{StaticResource Signal}"/></Grid>
+                            </UniformGrid>
+                        </Border>
+                        <Button Grid.Row="2" x:Name="HomeButton" Click="HomeClick" Style="{StaticResource Primary}" Height="48"
+                                Content="三轴回零" Tag="{StaticResource Restart}" ToolTip="仿真回零后 X、Y 为 0，Z 停在 8 mm。"/>
+                        <TextBlock Grid.Row="3" Text="许可与参考演练" FontWeight="SemiBold" FontSize="16"/>
+                        <Button Grid.Row="4" x:Name="PermitButton" Click="PermitClick" Height="46" Content="模拟撤销许可"/>
+                        <Button Grid.Row="5" x:Name="ReferenceButton" Click="ReferenceClick" Height="46" Content="模拟丢失轴参考"/>
+                        <TextBlock Grid.Row="6" x:Name="BufferState" Style="{StaticResource Small}"/>
+                    </Grid>
+                </Border>
+            </Grid>
+            <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="24,0">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="170"/></Grid.ColumnDefinitions>
+                    <TextBlock x:Name="Feedback" TextWrapping="Wrap" LineHeight="23" FontSize="15" Margin="0,0,16,0"/>
+                    <Button Grid.Column="1" x:Name="DoneButton" Style="{StaticResource Primary}" Click="DoneClick" Height="50" Content="完成并返回"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Viewbox>
+</Window>

@@ -1,0 +1,295 @@
+<Window x:Class="Router.Desktop.TeachingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:v="clr-namespace:Router.Desktop"
+        Title="视觉编程  ·  离线示教" Width="1344" Height="750" MinWidth="740" MinHeight="480"
+        WindowStartupLocation="CenterOwner" Background="#EDF2F8" Foreground="#152842"
+        FontFamily="Microsoft YaHei UI" FontSize="14" PreviewKeyDown="OnKey" Closing="OnClosingWindow">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Theme.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <Geometry x:Key="PointTool">M4 2L20 12 13 13 10 21Z</Geometry>
+            <Geometry x:Key="ManyTool">M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16 M7 12L11 16 17 9</Geometry>
+            <Geometry x:Key="LineTool">M3 16H8V21H3Z M8 16L16 8 M16 3H21V8H16Z</Geometry>
+            <Geometry x:Key="ArcTool">M2 18Q12 -10 22 18 M10 2H14V6H10Z</Geometry>
+            <Geometry x:Key="UTool">M4 3V13A8 8 0 0 0 20 13V3 M2 3H6M18 3H22</Geometry>
+            <Geometry x:Key="Redo">M15 4L21 10 15 16 M21 10H11A7 7 0 0 0 4 17V20</Geometry>
+            <Geometry x:Key="ImageTool">M2 4H22V20H2Z M2 17L8 12 13 16 18 10 22 14 M9 8A1 1 0 1 0 7 8A1 1 0 1 0 9 8</Geometry>
+            <Style x:Key="RowBtn" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                <Setter Property="Padding" Value="6,0"/>
+                <Setter Property="Margin" Value="3,0"/>
+                <Setter Property="Height" Value="40"/>
+            </Style>
+            <Style x:Key="Bare" TargetType="Button" BasedOn="{StaticResource Flat}">
+                <Setter Property="Height" Value="38"/>
+                <Setter Property="Padding" Value="7,0"/>
+                <Setter Property="Foreground" Value="{StaticResource Brand}"/>
+            </Style>
+            <Style x:Key="Value" TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                <Setter Property="Margin" Value="4,0"/>
+                <Setter Property="FontSize" Value="16"/>
+                <Setter Property="Height" Value="38"/>
+                <Setter Property="HorizontalContentAlignment" Value="Right"/>
+                <Setter Property="MaxLength" Value="26"/>
+            </Style>
+            <Style x:Key="Caption" TargetType="TextBlock" BasedOn="{StaticResource Small}">
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+            </Style>
+            <Style x:Key="RouteItem" TargetType="ListBoxItem">
+                <Setter Property="Foreground" Value="{StaticResource Text}"/>
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Height" Value="36"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ListBoxItem">
+                            <Border Background="{TemplateBinding Background}" BorderBrush="#E5EBF2" BorderThickness="0,0,0,1">
+                                <Grid>
+                                    <ContentPresenter VerticalAlignment="Center"/>
+                                    <Border x:Name="Bar" Width="4" Background="{StaticResource Brand}" HorizontalAlignment="Left" Visibility="Collapsed"/>
+                                    <Border x:Name="Focus" BorderBrush="#6095FF" BorderThickness="1" Visibility="Collapsed"/>
+                                </Grid>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter Property="Background" Value="#F2F7FF"/></Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#E3EEFF"/>
+                                    <Setter Property="Foreground" Value="#0D4FD0"/>
+                                    <Setter TargetName="Bar" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Focus" Property="Visibility" Value="Visible"/></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Viewbox Stretch="Uniform">
+        <Grid x:Name="Sheet" Width="1328" Height="710" Background="#EDF2F8">
+            <Grid.RowDefinitions><RowDefinition Height="60"/><RowDefinition/><RowDefinition Height="70"/></Grid.RowDefinitions>
+            <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="20,0">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="312"/><ColumnDefinition/><ColumnDefinition Width="124"/></Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal">
+                        <Border CornerRadius="8" Height="36" Width="36" Background="{StaticResource Brand}">
+                            <Path Style="{StaticResource Icon}" Data="{StaticResource Route}" Width="23" Height="23" Stroke="White" Margin="0"/>
+                        </Border>
+                        <TextBlock Text="视觉编程" FontSize="21" FontWeight="SemiBold" Margin="11,0,16,0"/>
+                        <TextBlock x:Name="Job" Width="150" Foreground="{StaticResource Sub}"/>
+                    </StackPanel>
+                    <StackPanel x:Name="Steps" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource StepNo}"><TextBlock Text="1" HorizontalAlignment="Center"/></Border>
+                            <TextBlock Text="选图与标定" Style="{StaticResource Step}"/>
+                        </StackPanel>
+                        <Path Data="M0 0H36L31 -4" Stroke="#9DB3CB" VerticalAlignment="Center" Margin="20,0"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource StepNo}"><TextBlock Text="2" HorizontalAlignment="Center"/></Border>
+                            <TextBlock Text="选段或绘制" Style="{StaticResource Step}"/>
+                        </StackPanel>
+                        <Path Data="M0 0H36L31 -4" Stroke="#9DB3CB" VerticalAlignment="Center" Margin="20,0"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource StepNo}"><TextBlock Text="3" HorizontalAlignment="Center"/></Border>
+                            <TextBlock Text="修刀与阵列" Style="{StaticResource Step}"/>
+                        </StackPanel>
+                        <Path Data="M0 0H36L31 -4" Stroke="#9DB3CB" VerticalAlignment="Center" Margin="20,0"/>
+                        <StackPanel Orientation="Horizontal">
+                            <Border Style="{StaticResource StepNo}"><TextBlock Text="4" HorizontalAlignment="Center"/></Border>
+                            <TextBlock Text="预检并交回" Style="{StaticResource Step}"/>
+                        </StackPanel>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Path Style="{StaticResource Icon}" Data="{StaticResource Offline}" Stroke="{StaticResource Sub}"/>
+                        <TextBlock Text="离线仿真" Foreground="{StaticResource Sub}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1" Margin="14,12">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="432"/></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Pane}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="60"/><RowDefinition/><RowDefinition Height="34"/><RowDefinition Height="38"/>
+                        </Grid.RowDefinitions>
+                        <Grid Margin="10,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="PhotoBtn" Content="本地板图" Style="{StaticResource Secondary}" Tag="{StaticResource ImageTool}" Click="PhotoClick" ToolTip="加载正视单帧 PNG、JPEG 或 BMP 文件"/>
+                                <Button x:Name="DemoBtn" Content="演示图" Margin="7,0" Click="SourceClick"/>
+                                <Button x:Name="CalibrateBtn" Content="重新标定" Tag="{StaticResource Target}" Click="SourceClick"/>
+                                <Border Background="{StaticResource Line}" Width="1" Height="24" Margin="13,0"/>
+                                <Button Content="−" Width="44" Padding="0" FontSize="22" x:Name="ZoomOutBtn" Click="ZoomClick" ToolTip="缩小" AutomationProperties.Name="缩小"/>
+                                <Button Content="+" Width="44" Padding="0" FontSize="21" Margin="6,0" x:Name="ZoomInBtn" Click="ZoomClick" ToolTip="放大" AutomationProperties.Name="放大"/>
+                                <Button Content="适配" Tag="{StaticResource FitView}" Click="ZoomClick"/>
+                                <Button Content="夹具禁区" x:Name="FixtureBtn" Click="FixtureClick" Margin="16,0,0,0" ToolTip="在板图上标注夹具矩形和顶面高度"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="UndoBtn" Content="撤销" Tag="{StaticResource Undo}" Click="UndoClick" ToolTip="撤销上一次编辑或退回上一个点   Ctrl + Z"/>
+                                <Button x:Name="RedoBtn" Content="重做" Tag="{StaticResource Redo}" Margin="7,0,0,0" Click="RedoClick" ToolTip="重做编辑   Ctrl + Y"/>
+                            </StackPanel>
+                        </Grid>
+                        <v:TeachingCanvas x:Name="Board" Grid.Row="1" ClipToBounds="True"/>
+                        <Border Grid.Row="2" Background="#172C40" Padding="18,0,18,6">
+                            <Grid>
+                                <StackPanel Orientation="Horizontal" TextElement.Foreground="#DCE9F5">
+                                    <Border Width="19" Height="5" CornerRadius="2" Background="#FFB84C" Margin="0,0,6,0"/>
+                                    <TextBlock Text="刀心轨迹" FontSize="13" Margin="0,0,16,0"/>
+                                    <Border Width="19" Height="7" CornerRadius="3" Background="#216BFF" BorderThickness="1" BorderBrush="White" Margin="0,0,6,0"/>
+                                    <TextBlock Text="选中" FontSize="13" Margin="0,0,16,0"/>
+                                    <Path Data="M0 0H18" Stroke="White" StrokeDashArray="3 2" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBlock Text="补偿前" FontSize="13" Margin="0,0,16,0"/>
+                                    <Border Width="12" Height="12" CornerRadius="2" Background="#994551" BorderBrush="#FF948D" BorderThickness="1" Margin="0,0,6,0"/>
+                                    <TextBlock Text="禁区" FontSize="13"/>
+                                </StackPanel>
+                                <TextBlock x:Name="Position" FontFamily="Consolas" FontSize="15" Foreground="#DCE9F5" HorizontalAlignment="Right" Text="X  —      Y  —    mm"/>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="3" Margin="14,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock x:Name="ImageStatus" Style="{StaticResource Small}" Margin="0,0,10,0"/>
+                            <TextBlock x:Name="BoardInfo" Grid.Column="1" Style="{StaticResource Small}" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource Pane}" Padding="12,10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="48"/><RowDefinition Height="40"/><RowDefinition Height="140"/>
+                            <RowDefinition Height="54"/><RowDefinition Height="46"/><RowDefinition/><RowDefinition Height="46"/>
+                        </Grid.RowDefinitions>
+                        <UniformGrid x:Name="Tools" Rows="1" Margin="-3,0">
+                            <Button x:Name="SelectBtn" Content="点选" Tag="{StaticResource PointTool}" Click="ToolClick"/>
+                            <Button x:Name="MultiBtn" Content="多选" Tag="{StaticResource ManyTool}" Click="ToolClick"/>
+                            <Button x:Name="LineBtn" Content="直线" Tag="{StaticResource LineTool}" Click="ToolClick"/>
+                            <Button x:Name="ArcBtn" Content="三点弧" Tag="{StaticResource ArcTool}" Click="ToolClick"/>
+                            <Button x:Name="UBtn" Content="U 形" Tag="{StaticResource UTool}" Click="ToolClick"/>
+                        </UniformGrid>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock x:Name="Summary" FontWeight="SemiBold" Foreground="#204E95"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,-6,0">
+                                <Button x:Name="AllBtn" Content="全选" Click="GroupClick" Style="{StaticResource Bare}"/>
+                                <Button x:Name="ClearBtn" Content="清除选择" Click="GroupClick" Style="{StaticResource Bare}"/>
+                            </StackPanel>
+                        </Grid>
+                        <Border Grid.Row="2" Style="{StaticResource Pane}" CornerRadius="5" ClipToBounds="True">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="26"/><RowDefinition/></Grid.RowDefinitions>
+                                <Grid Background="#EFF4FA" TextElement.Foreground="#566D89">
+                                    <TextBlock Text="顺序" Margin="10,0" FontSize="12"/>
+                                    <TextBlock Text="编号" Margin="55,0" FontSize="12"/>
+                                    <TextBlock Text="图元" Margin="155,0" FontSize="12"/>
+                                    <TextBlock Text="保留侧" Margin="218,0,0,0" FontSize="12"/>
+                                    <TextBlock Text="长度 (mm)" HorizontalAlignment="Right" Margin="0,0,24,0" FontSize="12"/>
+                                </Grid>
+                                <ListBox x:Name="Paths" Grid.Row="1" BorderThickness="0" Padding="0" Background="White"
+                                         ItemContainerStyle="{StaticResource RouteItem}" SelectionChanged="OnListSelection"
+                                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                         ScrollViewer.CanContentScroll="True" VirtualizingPanel.ScrollUnit="Item"
+                                         VirtualizingStackPanel.VirtualizationMode="Recycling" AutomationProperties.Name="刀路列表">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid ToolTip="{Binding Description}">
+                                                <TextBlock Text="{Binding Order}" Margin="10,0,0,0" Foreground="#617998" FontFamily="Consolas"/>
+                                                <TextBlock Text="{Binding Code}" Width="96" HorizontalAlignment="Left" Margin="55,0,0,0" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding Type}" Margin="155,0,0,0"/>
+                                                <TextBlock Text="{Binding Side}" Margin="218,0,0,0"/>
+                                                <TextBlock Text="{Binding Length}" FontFamily="Consolas" HorizontalAlignment="Right" Margin="0,0,12,0"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                                <TextBlock Grid.Row="1" x:Name="Empty" Text="空白板  ·  请选择绘图工具或导入候选" Style="{StaticResource Caption}"/>
+                            </Grid>
+                        </Border>
+                        <Grid Grid.Row="3" Margin="-3,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="125"/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Width="86"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="BridgeBtn" Content="ODB++ 候选" Tag="{StaticResource Download}" Style="{StaticResource RowBtn}" Click="BridgeClick" ToolTip="从本地候选 JSON 复核、勾选和追加"/>
+                            <Button Grid.Column="1" x:Name="SortBtn" Content="自动排序" Style="{StaticResource RowBtn}" Click="EditClick" ToolTip="整板排序，固定首段及各段方向，尝试缩短空移"/>
+                            <Button Grid.Column="2" x:Name="KeepBtn" Content="仅保留" Style="{StaticResource RowBtn}" Click="EditClick" ToolTip="移除未选中的刀路，可撤销"/>
+                            <Button Grid.Column="3" x:Name="DeleteBtn" Content="删除" Tag="{StaticResource Trash}" Foreground="{StaticResource Danger}" Style="{StaticResource RowBtn}" Click="EditClick"/>
+                        </Grid>
+                        <Border Grid.Row="4" Background="#EEF3FA" CornerRadius="7" Padding="3">
+                            <UniformGrid Rows="1" x:Name="Tabs">
+                                <Button x:Name="EndpointsTab" Content="端点" Click="TabClick"/>
+                                <Button x:Name="TrimTab" Content="修剪" Click="TabClick"/>
+                                <Button x:Name="MoveTab" Content="平移" Click="TabClick"/>
+                                <Button x:Name="ArrayTab" Content="阵列" Click="TabClick"/>
+                            </UniformGrid>
+                        </Border>
+                        <Grid Grid.Row="5" x:Name="Editor">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="34"/><RowDefinition Height="44"/><RowDefinition Height="44"/><RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="EditorHint" Style="{StaticResource Small}" Margin="0,0,83,0"/>
+                            <Button x:Name="ResetFieldsBtn" Content="恢复输入" HorizontalAlignment="Right" Click="ResetFieldsClick"
+                                    Style="{StaticResource Bare}" Height="32" Visibility="Collapsed" ToolTip="丢弃尚未应用的数值   Esc"/>
+                            <Grid Grid.Row="1" Grid.RowSpan="2" x:Name="Fields" Margin="0,0,108,0">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="64"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+                                <TextBlock x:Name="HeadingA" Grid.Column="1" Style="{StaticResource Caption}"/>
+                                <TextBlock x:Name="HeadingB" Grid.Column="2" Style="{StaticResource Caption}"/>
+                                <TextBlock Grid.Row="1" x:Name="LabelA"/>
+                                <Button Grid.Row="1" x:Name="PickStartBtn" Content="起点" Tag="{StaticResource Target}" Click="EndpointClick"
+                                        Style="{StaticResource Secondary}" Height="38" Padding="1,0" ToolTip="点击后在图上重选起点"/>
+                                <TextBox Grid.Row="1" Grid.Column="1" x:Name="FieldA" Style="{StaticResource Value}"/>
+                                <TextBox Grid.Row="1" Grid.Column="2" x:Name="FieldB" Style="{StaticResource Value}"/>
+                                <TextBlock Grid.Row="2" x:Name="LabelB"/>
+                                <Button Grid.Row="2" x:Name="PickEndBtn" Content="终点" Tag="{StaticResource Target}" Click="EndpointClick"
+                                        Style="{StaticResource Secondary}" Height="38" Padding="1,0" ToolTip="点击后在图上重选终点"/>
+                                <TextBox Grid.Row="2" Grid.Column="1" x:Name="FieldC" Style="{StaticResource Value}"/>
+                                <TextBox Grid.Row="2" Grid.Column="2" x:Name="FieldD" Style="{StaticResource Value}"/>
+                            </Grid>
+                            <Button x:Name="ApplyBtn" Grid.Row="1" Grid.RowSpan="2" Width="103" HorizontalAlignment="Right" Height="60"
+                                    Style="{StaticResource Secondary}" Click="EditClick"/>
+                            <TextBlock Grid.Row="3" Style="{StaticResource Small}" x:Name="FieldHint"/>
+                        </Grid>
+                        <Grid x:Name="SideGroup" Grid.Row="6">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="94"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <TextBlock Text="沿走刀方向" Style="{StaticResource Small}"/>
+                            <UniformGrid Grid.Column="1" Rows="1" x:Name="Sides" Margin="-3,0">
+                                <Button x:Name="LeftBtn" Content="保留左侧" Click="EditClick"/>
+                                <Button x:Name="CenterBtn" Content="刀心" Click="EditClick"/>
+                                <Button x:Name="RightBtn" Content="保留右侧" Click="EditClick"/>
+                            </UniformGrid>
+                        </Grid>
+                        <Border x:Name="Guide" Grid.Row="4" Grid.RowSpan="3" Style="{StaticResource Readout}" Padding="17,14" Visibility="Collapsed">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="32"/><RowDefinition/><RowDefinition Height="38"/></Grid.RowDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <Path x:Name="GuideIcon" Style="{StaticResource Icon}" Data="{StaticResource Target}"/>
+                                    <TextBlock x:Name="GuideTitle" Style="{StaticResource Hdr}" FontSize="17"/>
+                                </StackPanel>
+                                <StackPanel x:Name="GuideSteps" Grid.Row="1" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="GuideFoot" Style="{StaticResource Small}" TextWrapping="Wrap" Grid.Row="2"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+            <Border Grid.Row="2" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Background="White" Padding="18,0">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                    <Border x:Name="Badge" Background="#EAF1FF" Height="34" Width="86" CornerRadius="6" Margin="0,0,12,0">
+                        <TextBlock x:Name="HintTitle" Text="下一步" FontWeight="SemiBold" Foreground="{StaticResource Brand}" HorizontalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" x:Name="Hint" TextWrapping="Wrap" Margin="0,0,14,0" FontSize="15" MaxHeight="60"/>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal">
+                        <Button x:Name="BackBtn" Content="退回一点" Click="BackClick" Margin="0,0,8,0"/>
+                        <Button x:Name="CancelPointsBtn" Content="取消采点" Click="CancelPointsClick" Margin="0,0,22,0"/>
+                        <Button x:Name="DiscardBtn" Content="放弃" Width="84" Height="46" Click="DiscardClick" Margin="0,0,10,0"/>
+                        <Button x:Name="AcceptBtn" Content="预检并返回配方草稿" Tag="{StaticResource Check}" Style="{StaticResource Primary}"
+                                FontSize="16" Height="46" Width="218" Click="AcceptClick" ToolTip="仅交回草稿，保存换型后才改变活动配方"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Viewbox>
+</Window>
+

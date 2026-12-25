@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCB 连接筋 · 联合复核</title>
+<style>
+:root{color-scheme:light;--ink:#142f36;--mute:#526b71;--line:#d7e3e5;--sea:#086c62}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;background:#eff4f5;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1840px;padding:18px 30px 36px;margin:auto}
+header,.flex,.bar,.cap,.legend,.quick{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.cap{justify-content:space-between}
+h1{font-size:23px;letter-spacing:.02em;line-height:1.3;margin:2px 0}
+.kicker{color:var(--sea);font-size:11px;font-weight:720;letter-spacing:.15em}
+#overall{font-size:14px;color:var(--mute);text-align:right}
+#overall b{font-size:19px;font-weight:650;margin-left:5px;color:var(--sea)}
+.bar{margin:15px 0 9px;padding:11px 14px;background:white;border:1px solid var(--line);border-radius:11px;gap:8px 14px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #ccd9dc;border-radius:6px;padding:5px 10px;min-height:33px}
+select{padding-right:6px}
+button:hover,select:hover,button:focus-visible,select:focus-visible{border-color:var(--sea)}
+button.on{background:var(--sea);color:white;border-color:var(--sea)}
+label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+input{margin:0;accent-color:var(--sea)}
+#board{font-weight:650;color:var(--sea);max-width:240px}
+.end{margin-left:auto}
+.legend{gap:5px 17px;color:var(--mute);font-size:13px;margin:10px 1px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+i{display:inline-block;width:12px;height:12px;border:3px solid;border-radius:50%}
+.s{color:#208aff}.b{color:#00b79f}.g{border-radius:2px;color:#f59614}
+.r{font:700 19px/12px Arial;color:#e43372}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{background:white;border:1px solid var(--line);border-radius:11px;overflow:hidden;min-width:0}
+.cap{padding:11px 15px;border-bottom:1px solid #e5edee;gap:4px}
+.cap b{font-size:16px}
+.cap span{color:var(--mute);font-size:13px}
+.cap strong{color:var(--sea);font-size:18px;line-height:1;margin:0 3px}
+svg{display:block;width:100%;height:clamp(340px,55vh,820px);cursor:zoom-in;background:white;touch-action:manipulation}
+svg path,svg circle,svg rect,svg line{vector-effect:non-scaling-stroke}
+svg.zoom{cursor:zoom-out}
+#details{padding:9px 2px;font-size:13px;min-height:40px;color:var(--mute)}
+#details b{color:var(--ink)}
+.note{color:#486066;font-size:13px;margin:8px 2px}
+.quick{gap:6px}.quick button{min-height:30px;padding:3px 10px;font-size:13px}
+.quick b{font-size:13px;margin-right:4px}
+.summary{margin-top:10px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}
+#scoreline{font-size:13px;margin-bottom:10px}
+#stripe{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:6px}
+#stripe button{min-height:48px;font-size:13px;line-height:1.4;padding:4px}
+#stripe small{font-size:12px;display:block}
+#help{color:#52696b}
+#tip{display:none;position:fixed;z-index:5;pointer-events:none;background:#102f36f5;color:white;padding:7px 12px;border-radius:6px;font-size:13px;white-space:pre-line}
+[hidden]{display:none!important}
+@media(max-width:930px){main{padding:11px}#overall{text-align:left}#pair{gap:8px}.end{margin:0}.bar{padding:9px}svg{height:44vw;min-height:275px}}
+@media(max-width:700px){#pair{grid-template-columns:1fr}svg{height:54vh}.cap{padding:9px}h1{font-size:20px}.legend{gap:7px 10px}#overall b{font-size:16px}.bar{gap:7px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="kicker">PCB  /  07　·　离线视觉复核</div><h1>连接筋联合预测</h1></div>
+  <div id="overall"></div>
+</header>
+<div class="bar">
+ <div class="flex" id="nav"><button id="back" aria-label="上一张">‹</button><select id="board" aria-label="选择照片"></select><button id="next" aria-label="下一张">›</button></div>
+ <label id="seedline">起点<select id="seed"></select></label>
+ <label>左图<select id="left"></select></label><label>右图<select id="right"></select></label>
+ <div class="flex end"><label id="reflabel"><input type="checkbox" id="ref" checked>参考点</label><label><input type="checkbox" id="trace">几何线段</label><label><input type="checkbox" id="marks" checked>预测</label><button id="reset">看全图</button></div>
+</div>
+<div class="legend">
+ <span id="desc"></span><span><i class="s"></i>学生</span><span><i class="b"></i>两路吻合</span><span><i class="g"></i>几何</span><span id="keyref"><b class="r">+</b>参考中心</span>
+ <span class="end">点图同步放大，悬停查看依据</span>
+</div>
+<div id="pair">
+<article><div class="cap" id="ca"></div><svg id="a" role="img" aria-label="左图预测"></svg></article>
+<article><div class="cap" id="cb"></div><svg id="b" role="img" aria-label="右图预测"></svg></article>
+</div>
+<div id="details" aria-live="polite"></div>
+<div class="quick">
+ <b>快速对照</b>
+ <button data-cmp="student,joint">每图前 12 项</button>
+ <button data-cmp="same_count,priority">相同复核数量</button>
+ <button data-cmp="plain,priority">原版与优先清单</button>
+ <button data-cmp="geometry,joint">扩展几何与联合</button>
+ <button data-cmp="raw,pool">全部保留候选</button>
+</div>
+<section id="sum" class="summary"><div id="scoreline"></div><div id="stripe"></div></section>
+<div class="note" id="help"></div>
+</main><div id="tip"></div>
+<script>
+'use strict';
+const D={"study":false,"start":"image","model":"wide / pre / 2412","labels":{"local":"自选图片"},"boards":{"image":{"w":1440,"h":900,"url":"../BridgeLab/samples/01-panel/top.png","group":"local","pts":null}},"models":{"one":{"image":{"student":{"h":null,"q":null,"p":[[440.33,407.0,"student",-1,-1,0.891,null,[],false],[764.0,628.0,"student",-1,-1,0.889,null,[],false],[1003.78,89.93,"student",-1,-1,0.884,null,[],false],[1004.0,488.0,"student",-1,-1,0.873,null,[],false],[676.0,668.0,"student",-1,-1,0.873,null,[],false],[344.0,488.0,"student",-1,-1,0.87,null,[],false],[107.0,227.0,"student",-1,-1,0.87,null,[],false],[764.0,228.0,"student",-1,-1,0.867,null,[],false],[107.0,627.0,"student",-1,-1,0.867,null,[],false],[676.0,272.0,"student",-1,-1,0.863,null,[],false],[1333.67,667.0,"student",-1,-1,0.86,null,[],false],[1333.67,273.67,"student",-1,-1,0.852,null,[],false]]},"bridge":{"h":null,"q":null,"p":[[105.49948619425282,231.498459815979,"geometry",-1,-1,null,"slot",[105.49948619425282,206.54390015915752,105.49948619425282,256.4530194728005],false],[105.49948619425282,630.498459815979,"geometry",-1,-1,null,"slot",[105.49948619425282,605.5439001591575,105.49948619425282,655.4530194728005],false],[764.4994861942528,231.498459815979,"geometry",-1,-1,null,"slot",[764.4994861942528,206.54390015915752,764.4994861942528,256.4530194728005],false],[764.4994861942528,630.498459815979,"geometry",-1,-1,null,"slot",[764.4994861942528,605.5439001591575,764.4994861942528,655.4530194728005],false],[344.4997329989583,489.5008927427587,"geometry",-1,-1,null,"slot",[317.54338880672304,489.5008927427587,371.4560771911936,489.5008927427587],false],[1003.4997329989583,489.5008927427587,"geometry",-1,-1,null,"slot",[976.543388806723,489.5008927427587,1030.4560771911936,489.5008927427587],false],[344.501540184021,90.50051380574718,"geometry",-1,-1,null,"slot",[317.5469805271995,90.50051380574718,371.4560998408425,90.50051380574718],false],[1003.501540184021,90.50051380574718,"geometry",-1,-1,null,"slot",[976.5469805271995,90.50051380574718,1030.4560998408424,90.50051380574718],false],[675.4994861942528,273.498459815979,"geometry",-1,-1,null,"slot",[675.4994861942528,250.54390015915752,675.4994861942528,296.4530194728005],false],[675.4994861942528,672.498459815979,"geometry",-1,-1,null,"slot",[675.4994861942528,649.5439001591575,675.4994861942528,695.4530194728005],false],[1334.4994861942528,273.498459815979,"geometry",-1,-1,null,"slot",[1334.4994861942528,250.54390015915752,1334.4994861942528,296.4530194728005],false],[1334.4994861942528,672.498459815979,"geometry",-1,-1,null,"slot",[1334.4994861942528,649.5439001591575,1334.4994861942528,695.4530194728005],false]]},"intersection":{"h":null,"q":null,"p":[[440.33,407.0,"both",-1,-1,null,null,[],false],[764.0,628.0,"both",-1,-1,null,null,[],false],[1003.78,89.93,"both",-1,-1,null,null,[],false],[1004.0,488.0,"both",-1,-1,null,null,[],false],[676.0,668.0,"both",-1,-1,null,null,[],false],[344.0,488.0,"both",-1,-1,null,null,[],false],[107.0,227.0,"both",-1,-1,null,null,[],false],[764.0,228.0,"both",-1,-1,null,null,[],false],[107.0,627.0,"both",-1,-1,null,null,[],false],[676.0,272.0,"both",-1,-1,null,null,[],false],[1333.67,667.0,"both",-1,-1,null,null,[],false],[1333.67,273.67,"both",-1,-1,null,null,[],false]]},"basic":{"h":null,"q":null,"p":[[1003.613,90.272,"both",-1,-1,0.884,"slot",[976.5469805271995,90.50051380574718,1030.4560998408424,90.50051380574718],true],[764.3,629.499,"both",-1,-1,0.889,"slot",[764.4994861942528,605.5439001591575,764.4994861942528,655.4530194728005],true],[1003.7,488.901,"both",-1,-1,0.873,"slot",[976.543388806723,489.5008927427587,1030.4560771911936,489.5008927427587],true],[344.3,488.901,"both",-1,-1,0.87,"slot",[317.54338880672304,489.5008927427587,371.4560771911936,489.5008927427587],true],[675.7,272.899,"both",-1,-1,0.863,"slot",[675.4994861942528,250.54390015915752,675.4994861942528,296.4530194728005],true],[439.232,409.101,"both",-1,-1,0.891,"slot",[412.54338880672304,410.5008927427587,464.4560771911936,410.5008927427587],true],[1334.168,273.567,"both",-1,-1,0.852,"slot",[1334.4994861942528,250.54390015915752,1334.4994861942528,296.4530194728005],true],[764.3,230.099,"both",-1,-1,0.867,"slot",[764.4994861942528,206.54390015915752,764.4994861942528,256.4530194728005],true],[106.1,629.099,"both",-1,-1,0.867,"slot",[105.49948619425282,605.5439001591575,105.49948619425282,655.4530194728005],true],[1097.397,809.672,"both",-1,-1,0.828,"slot",[1071.5469805271996,809.5005138057472,1123.4560998408424,809.5005138057472],true],[344.301,89.5,"both",-1,-1,0.849,"slot",[317.5469805271995,90.50051380574718,371.4560998408425,90.50051380574718],true],[675.7,670.699,"both",-1,-1,0.873,"slot",[675.4994861942528,649.5439001591575,675.4994861942528,695.4530194728005],true]]},"geometry":{"h":null,"q":null,"p":[[105.49948619425282,231.498459815979,"geometry",-1,-1,null,"slot",[105.49948619425282,206.54390015915752,105.49948619425282,256.4530194728005],false],[105.49948619425282,630.498459815979,"geometry",-1,-1,null,"slot",[105.49948619425282,605.5439001591575,105.49948619425282,655.4530194728005],false],[764.4994861942528,231.498459815979,"geometry",-1,-1,null,"slot",[764.4994861942528,206.54390015915752,764.4994861942528,256.4530194728005],false],[764.4994861942528,630.498459815979,"geometry",-1,-1,null,"slot",[764.4994861942528,605.5439001591575,764.4994861942528,655.4530194728005],false],[344.4997329989583,489.5008927427587,"geometry",-1,-1,null,"slot",[317.54338880672304,489.5008927427587,371.4560771911936,489.5008927427587],false],[1003.4997329989583,489.5008927427587,"geometry",-1,-1,null,"slot",[976.543388806723,489.5008927427587,1030.4560771911936,489.5008927427587],false],[344.501540184021,90.50051380574718,"geometry",-1,-1,null,"slot",[317.5469805271995,90.50051380574718,371.4560998408425,90.50051380574718],false],[1003.501540184021,90.50051380574718,"geometry",-1,-1,null,"slot",[976.5469805271995,90.50051380574718,1030.4560998408424,90.50051380574718],false],[675.4994861942528,273.498459815979,"geometry",-1,-1,null,"slot",[675.4994861942528,250.54390015915752,675.4994861942528,296.4530194728005],false],[675.4994861942528,672.498459815979,"geometry",-1,-1,null,"slot",[675.4994861942528,649.5439001591575,675.4994861942528,695.4530194728005],false],[1334.4994861942528,273.498459815979,"geometry",-1,-1,null,"slot",[1334.4994861942528,250.54390015915752,1334.4994861942528,296.4530194728005],false],[1334.4994861942528,672.498459815979,"geometry",-1,-1,null,"slot",[1334.4994861942528,649.5439001591575,1334.4994861942528,695.4530194728005],false]]},"joint":{"h":null,"q":null,"p":[[1003.613,90.272,"both",-1,-1,0.884,"slot",[976.5469805271995,90.50051380574718,1030.4560998408424,90.50051380574718],true],[764.3,629.499,"both",-1,-1,0.889,"slot",[764.4994861942528,605.5439001591575,764.4994861942528,655.4530194728005],true],[1003.7,488.901,"both",-1,-1,0.873,"slot",[976.543388806723,489.5008927427587,1030.4560771911936,489.5008927427587],true],[344.3,488.901,"both",-1,-1,0.87,"slot",[317.54338880672304,489.5008927427587,371.4560771911936,489.5008927427587],true],[675.7,272.899,"both",-1,-1,0.863,"slot",[675.4994861942528,250.54390015915752,675.4994861942528,296.4530194728005],true],[439.232,409.101,"both",-1,-1,0.891,"slot",[412.54338880672304,410.5008927427587,464.4560771911936,410.5008927427587],true],[1334.168,273.567,"both",-1,-1,0.852,"slot",[1334.4994861942528,250.54390015915752,1334.4994861942528,296.4530194728005],true],[764.3,230.099,"both",-1,-1,0.867,"slot",[764.4994861942528,206.54390015915752,764.4994861942528,256.4530194728005],true],[106.1,629.099,"both",-1,-1,0.867,"slot",[105.49948619425282,605.5439001591575,105.49948619425282,655.4530194728005],true],[1097.397,809.672,"both",-1,-1,0.828,"slot",[1071.5469805271996,809.5005138057472,1123.4560998408424,809.5005138057472],true],[344.301,89.5,"both",-1,-1,0.849,"slot",[317.5469805271995,90.50051380574718,371.4560998408425,90.50051380574718],true],[675.7,670.699,"both",-1,-1,0.873,"slot",[675.4994861942528,649.5439001591575,675.4994861942528,695.4530194728005],true]]},"cut40":{"h":null,"q":null,"p":[[440.33,407.0,"student",-1,-1,0.891,null,[],false],[764.0,628.0,"student",-1,-1,0.889,null,[],false],[1003.78,89.93,"student",-1,-1,0.884,null,[],false],[1004.0,488.0,"student",-1,-1,0.873,null,[],false],[676.0,668.0,"student",-1,-1,0.873,null,[],false],[344.0,488.0,"student",-1,-1,0.87,null,[],false],[107.0,227.0,"student",-1,-1,0.87,null,[],false],[764.0,228.0,"student",-1,-1,0.867,null,[],false],[107.0,627.0,"student",-1,-1,0.867,null,[],false],[676.0,272.0,"student",-1,-1,0.863,null,[],false],[1333.67,667.0,"student",-1,-1,0.86,null,[],false],[1333.67,273.67,"student",-1,-1,0.852,null,[],false],[344.0,88.0,"student",-1,-1,0.849,null,[],false],[1093.67,407.0,"student",-1,-1,0.845,null,[],false],[440.0,804.0,"student",-1,-1,0.83,null,[],false],[1097.24,809.93,"student",-1,-1,0.828,null,[],false]]},"cut70":{"h":null,"q":null,"p":[[440.33,407.0,"student",-1,-1,0.891,null,[],false],[764.0,628.0,"student",-1,-1,0.889,null,[],false],[1003.78,89.93,"student",-1,-1,0.884,null,[],false],[1004.0,488.0,"student",-1,-1,0.873,null,[],false],[676.0,668.0,"student",-1,-1,0.873,null,[],false],[344.0,488.0,"student",-1,-1,0.87,null,[],false],[107.0,227.0,"student",-1,-1,0.87,null,[],false],[764.0,228.0,"student",-1,-1,0.867,null,[],false],[107.0,627.0,"student",-1,-1,0.867,null,[],false],[676.0,272.0,"student",-1,-1,0.863,null,[],false],[1333.67,667.0,"student",-1,-1,0.86,null,[],false],[1333.67,273.67,"student",-1,-1,0.852,null,[],false],[344.0,88.0,"student",-1,-1,0.849,null,[],false],[1093.67,407.0,"student",-1,-1,0.845,null,[],false],[440.0,804.0,"student",-1,-1,0.83,null,[],false],[1097.24,809.93,"student",-1,-1,0.828,null,[],false]]},"same_count":{"h":null,"q":null,"p":[[440.33,407.0,"student",-1,-1,0.891,null,[],false],[764.0,628.0,"student",-1,-1,0.889,null,[],false],[1003.78,89.93,"student",-1,-1,0.884,null,[],false],[1004.0,488.0,"student",-1,-1,0.873,null,[],false],[676.0,668.0,"student",-1,-1,0.873,null,[],false],[344.0,488.0,"student",-1,-1,0.87,null,[],false],[107.0,227.0,"student",-1,-1,0.87,null,[],false],[764.0,228.0,"student",-1,-1,0.867,null,[],false],[107.0,627.0,"student",-1,-1,0.867,null,[],false],[676.0,272.0,"student",-1,-1,0.863,null,[],false],[1333.67,667.0,"student",-1,-1,0.86,null,[],false],[1333.67,273.67,"student",-1,-1,0.852,null,[],false],[344.0,88.0,"student",-1,-1,0.849,null,[],false],[1093.67,407.0,"student",-1,-1,0.845,null,[],false],[440.0,804.0,"student",-1,-1,0.83,null,[],false],[1097.24,809.93,"student",-1,-1,0.828,null,[],false]]},"priority":{"h":null,"q":null,"p":[[1003.613,90.272,"both",-1,-1,0.884,"slot",[976.5469805271995,90.50051380574718,1030.4560998408424,90.50051380574718],true],[764.3,629.499,"both",-1,-1,0.889,"slot",[764.4994861942528,605.5439001591575,764.4994861942528,655.4530194728005],true],[1003.7,488.901,"both",-1,-1,0.873,"slot",[976.543388806723,489.5008927427587,1030.4560771911936,489.5008927427587],true],[344.3,488.901,"both",-1,-1,0.87,"slot",[317.54338880672304,489.5008927427587,371.4560771911936,489.5008927427587],true],[675.7,272.899,"both",-1,-1,0.863,"slot",[675.4994861942528,250.54390015915752,675.4994861942528,296.4530194728005],true],[439.232,409.101,"both",-1,-1,0.891,"slot",[412.54338880672304,410.5008927427587,464.4560771911936,410.5008927427587],true],[1334.168,273.567,"both",-1,-1,0.852,"slot",[1334.4994861942528,250.54390015915752,1334.4994861942528,296.4530194728005],true],[764.3,230.099,"both",-1,-1,0.867,"slot",[764.4994861942528,206.54390015915752,764.4994861942528,256.4530194728005],true],[106.1,629.099,"both",-1,-1,0.867,"slot",[105.49948619425282,605.5439001591575,105.49948619425282,655.4530194728005],true],[1097.397,809.672,"both",-1,-1,0.828,"slot",[1071.5469805271996,809.5005138057472,1123.4560998408424,809.5005138057472],true],[344.301,89.5,"both",-1,-1,0.849,"slot",[317.5469805271995,90.50051380574718,371.4560998408425,90.50051380574718],true],[675.7,670.699,"both",-1,-1,0.873,"slot",[675.4994861942528,649.5439001591575,675.4994861942528,695.4530194728005],true],[106.1,229.699,"both",-1,-1,0.87,"slot",[105.49948619425282,206.54390015915752,105.49948619425282,256.4530194728005],true],[1334.168,670.299,"both",-1,-1,0.86,"slot",[1334.4994861942528,649.5439001591575,1334.4994861942528,695.4530194728005],true],[1095.968,409.101,"both",-1,-1,0.845,"slot",[1071.543388806723,410.5008927427587,1123.4560771911936,410.5008927427587],true],[439.101,807.3,"both",-1,-1,0.83,"slot",[412.5469805271995,809.5005138057472,464.4560998408425,809.5005138057472],true]]},"pool":{"h":null,"q":null,"p":[[1003.613,90.272,"both",-1,-1,0.884,"slot",[976.5469805271995,90.50051380574718,1030.4560998408424,90.50051380574718],true],[764.3,629.499,"both",-1,-1,0.889,"slot",[764.4994861942528,605.5439001591575,764.4994861942528,655.4530194728005],true],[1003.7,488.901,"both",-1,-1,0.873,"slot",[976.543388806723,489.5008927427587,1030.4560771911936,489.5008927427587],true],[344.3,488.901,"both",-1,-1,0.87,"slot",[317.54338880672304,489.5008927427587,371.4560771911936,489.5008927427587],true],[675.7,272.899,"both",-1,-1,0.863,"slot",[675.4994861942528,250.54390015915752,675.4994861942528,296.4530194728005],true],[439.232,409.101,"both",-1,-1,0.891,"slot",[412.54338880672304,410.5008927427587,464.4560771911936,410.5008927427587],true],[1334.168,273.567,"both",-1,-1,0.852,"slot",[1334.4994861942528,250.54390015915752,1334.4994861942528,296.4530194728005],true],[764.3,230.099,"both",-1,-1,0.867,"slot",[764.4994861942528,206.54390015915752,764.4994861942528,256.4530194728005],true],[106.1,629.099,"both",-1,-1,0.867,"slot",[105.49948619425282,605.5439001591575,105.49948619425282,655.4530194728005],true],[1097.397,809.672,"both",-1,-1,0.828,"slot",[1071.5469805271996,809.5005138057472,1123.4560998408424,809.5005138057472],true],[344.301,89.5,"both",-1,-1,0.849,"slot",[317.5469805271995,90.50051380574718,371.4560998408425,90.50051380574718],true],[675.7,670.699,"both",-1,-1,0.873,"slot",[675.4994861942528,649.5439001591575,675.4994861942528,695.4530194728005],true],[106.1,229.699,"both",-1,-1,0.87,"slot",[105.49948619425282,206.54390015915752,105.49948619425282,256.4530194728005],true],[1334.168,670.299,"both",-1,-1,0.86,"slot",[1334.4994861942528,649.5439001591575,1334.4994861942528,695.4530194728005],true],[1095.968,409.101,"both",-1,-1,0.845,"slot",[1071.543388806723,410.5008927427587,1123.4560771911936,410.5008927427587],true],[439.101,807.3,"both",-1,-1,0.83,"slot",[412.5469805271995,809.5005138057472,464.4560998408425,809.5005138057472],true]]},"raw":{"h":null,"q":null,"p":[[440.33,407.0,"student",-1,-1,0.891,null,[],false],[764.0,628.0,"student",-1,-1,0.889,null,[],false],[1003.78,89.93,"student",-1,-1,0.884,null,[],false],[1004.0,488.0,"student",-1,-1,0.873,null,[],false],[676.0,668.0,"student",-1,-1,0.873,null,[],false],[344.0,488.0,"student",-1,-1,0.87,null,[],false],[107.0,227.0,"student",-1,-1,0.87,null,[],false],[764.0,228.0,"student",-1,-1,0.867,null,[],false],[107.0,627.0,"student",-1,-1,0.867,null,[],false],[676.0,272.0,"student",-1,-1,0.863,null,[],false],[1333.67,667.0,"student",-1,-1,0.86,null,[],false],[1333.67,273.67,"student",-1,-1,0.852,null,[],false],[344.0,88.0,"student",-1,-1,0.849,null,[],false],[1093.67,407.0,"student",-1,-1,0.845,null,[],false],[440.0,804.0,"student",-1,-1,0.83,null,[],false],[1097.24,809.93,"student",-1,-1,0.828,null,[],false]]},"plain":{"h":null,"q":null,"p":[[105.49948619425282,231.498459815979,"geometry",-1,-1,null,"slot",[105.49948619425282,206.54390015915752,105.49948619425282,256.4530194728005],false],[105.49948619425282,630.498459815979,"geometry",-1,-1,null,"slot",[105.49948619425282,605.5439001591575,105.49948619425282,655.4530194728005],false],[764.4994861942528,231.498459815979,"geometry",-1,-1,null,"slot",[764.4994861942528,206.54390015915752,764.4994861942528,256.4530194728005],false],[764.4994861942528,630.498459815979,"geometry",-1,-1,null,"slot",[764.4994861942528,605.5439001591575,764.4994861942528,655.4530194728005],false],[344.4997329989583,489.5008927427587,"geometry",-1,-1,null,"slot",[317.54338880672304,489.5008927427587,371.4560771911936,489.5008927427587],false],[1003.4997329989583,489.5008927427587,"geometry",-1,-1,null,"slot",[976.543388806723,489.5008927427587,1030.4560771911936,489.5008927427587],false],[344.501540184021,90.50051380574718,"geometry",-1,-1,null,"slot",[317.5469805271995,90.50051380574718,371.4560998408425,90.50051380574718],false],[1003.501540184021,90.50051380574718,"geometry",-1,-1,null,"slot",[976.5469805271995,90.50051380574718,1030.4560998408424,90.50051380574718],false],[675.4994861942528,273.498459815979,"geometry",-1,-1,null,"slot",[675.4994861942528,250.54390015915752,675.4994861942528,296.4530194728005],false],[675.4994861942528,672.498459815979,"geometry",-1,-1,null,"slot",[675.4994861942528,649.5439001591575,675.4994861942528,695.4530194728005],false],[1334.4994861942528,273.498459815979,"geometry",-1,-1,null,"slot",[1334.4994861942528,250.54390015915752,1334.4994861942528,296.4530194728005],false],[1334.4994861942528,672.498459815979,"geometry",-1,-1,null,"slot",[1334.4994861942528,649.5439001591575,1334.4994861942528,695.4530194728005],false],[438.4997329989583,410.5008927427587,"geometry",-1,-1,null,"slot",[412.54338880672304,410.5008927427587,464.4560771911936,410.5008927427587],false],[1097.4997329989583,410.5008927427587,"geometry",-1,-1,null,"slot",[1071.543388806723,410.5008927427587,1123.4560771911936,410.5008927427587],false],[438.501540184021,809.5005138057472,"geometry",-1,-1,null,"slot",[412.5469805271995,809.5005138057472,464.4560998408425,809.5005138057472],false],[1097.501540184021,809.5005138057472,"geometry",-1,-1,null,"slot",[1071.5469805271996,809.5005138057472,1123.4560998408424,809.5005138057472],false]]}}}}};
+const el=x=>document.getElementById(x), opts=new URLSearchParams(location.search);
+const modes={student:'学生 · 前 12',joint:'联合 · 前 12',bridge:'原版几何 · 前 12',intersection:'取交集 · 前 12',basic:'原版联合 · 前 12',geometry:'扩展几何 · 前 12',priority:'联合优先清单',same_count:'学生 · 同等复核数',cut40:'学生 ≥ 0.40',cut70:'学生 ≥ 0.70',plain:'原版几何 · 全部',raw:'学生 · 保留候选',pool:'联合 · 保留候选'};
+const kinds={slot:'原版直槽',opening:'开口',native:'原始掩膜',light:'亮槽',shadow:'暗槽',colour:'主色分离',split:'中间开口拆分',broad:'相邻开口'};
+const sources={student:'学生',geometry:'几何',both:'两路吻合'};
+const names=Object.keys(D.boards),seeds=Object.keys(D.models);
+let zoom=null, groups={};
+function pick(node,val){if([...node.options].some(o=>o.value===val))node.value=val}
+for(const k of names){let g=D.boards[k].group;let label=D.labels[g];if(!groups[g]){let node=document.createElement('optgroup');node.label=label;el('board').append(node);groups[g]=node}groups[g].append(new Option(k+' · '+label,k))}
+for(const s of seeds)el('seed').add(new Option(s,s));
+for(const id of ['left','right'])for(const [m,label] of Object.entries(modes))el(id).add(new Option(label,m));
+el('board').value=D.start;pick(el('board'),opts.get('board'));pick(el('seed'),opts.get('seed'));
+el('right').value='joint';
+if(opts.get('mode')==='priority'){el('left').value='same_count';el('right').value='priority'}
+pick(el('left'),opts.get('left'));pick(el('right'),opts.get('right'));
+el('nav').hidden=el('sum').hidden=!D.study;el('seedline').hidden=seeds.length<2;
+el('overall').textContent=D.model+' · 图像像素，仅供复核';
+const svgNS='http://www.w3.org/2000/svg';
+function svgAdd(parent,tag,attr){let n=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attr))n.setAttribute(k,v);parent.append(n);return n}
+function screen(s,pt){return new DOMPoint(pt.clientX,pt.clientY).matrixTransform(s.getScreenCTM().inverse())}
+function draw(id,m,B,R) {
+ const node=el(id); node.replaceChildren();
+ const w=B.w,h=B.h,scale=zoom?2.65:1, span=w/scale,rise=h/scale;
+ let x=zoom?Math.min(w-span,Math.max(0,zoom.x-span/2)):0,y=zoom?Math.min(h-rise,Math.max(0,zoom.y-rise/2)):0;
+ node.setAttribute('viewBox',[x,y,span,rise].join(' '));node.classList.toggle('zoom',!!zoom);
+ svgAdd(node,'image',{x:0,y:0,width:w,height:h,href:B.url}).onerror=()=>{el('details').textContent='无法读取本地图片。请将页面和图片保留在原目录。'};
+ const radius=Math.max(span/node.clientWidth,rise/node.clientHeight)*(R.p.length>70?5.7:9);
+ let desc='列出 '+R.p.length+' 项';
+ if(R.h!==null)desc+='　命中 <strong>'+R.h+'</strong>　6 px 内 '+R.q;
+ el('c'+id).innerHTML='<b>'+modes[m]+'</b><span>'+desc+'</span>';
+ if(el('marks').checked&&el('trace').checked)for(const p of R.p){
+  const [x1,y1,x2,y2]=p[7];if(x1===undefined)continue;
+  for(const [color,t] of [['#08242b',3],['#ffde67',1.6]])svgAdd(node,'line',{x1,y1,x2,y2,stroke:color,'stroke-width':t,'stroke-opacity':.9})
+ }
+ if(el('ref').checked&&B.pts)for(const [cx,cy] of B.pts){
+  let u=.56*radius;
+  let d='M'+(cx-u)+' '+cy+'h'+2*u+'M'+cx+' '+(cy-u)+'v'+2*u;
+  for(const [stroke,sw] of [['white',4],['#ef215f',2.15]])svgAdd(node,'path',{d,stroke,'stroke-width':sw,'stroke-linecap':'round'})
+ }
+ if(!el('marks').checked)return;
+ R.p.forEach((p,i)=>{
+  const [cx,cy,src,ref,gap,score,kind,line,priority]=p;
+  const col={student:'#219bff',both:'#00f0c2',geometry:'#ffb119'}[src], g=svgAdd(node,'g',{});
+  const attrs=src==='geometry'?{x:cx-radius,y:cy-radius,width:2*radius,height:2*radius,rx:.14*radius}:{cx,cy,r:radius};
+  for(const [stroke,sw] of [['#082637',4.3],[col,2.55]])svgAdd(g,src==='geometry'?'rect':'circle',{...attrs,stroke,fill:'none','stroke-width':sw});
+  svgAdd(g,'circle',{cx,cy,r:radius*1.12,fill:'transparent'});
+  let txt='#'+(i+1)+'　'+sources[src]+(kind?' · '+kinds[kind]:'')+'\n中心 ('+cx.toFixed(1)+', '+cy.toFixed(1)+')';
+  if(score!==null)txt+='\n学生分数 '+score.toFixed(3);
+  if(B.pts)txt+='\n'+(ref<0?'未配到参考点':'配到第 '+(ref+1)+' 点，相距 '+gap.toFixed(1)+' px');
+  if(priority)txt+='\n已列入优先清单';
+  g.onpointermove=e=>{let tip=el('tip');tip.textContent=txt;tip.style.display='block';tip.style.left=Math.max(4,Math.min(innerWidth-tip.offsetWidth-8,e.clientX+15))+'px';tip.style.top=Math.max(4,Math.min(innerHeight-tip.offsetHeight-8,e.clientY+15))+'px'};
+  g.onpointerleave=()=>{el('tip').style.display='none'};
+ })
+}
+
+function paint(){
+ el('tip').style.display='none';
+ const k=el('board').value,s=el('seed').value,B=D.boards[k],L=el('left').value,R=el('right').value;
+ const row=D.models[s][k],A=row[L],C=row[R], labelled=B.pts!==null;
+ el('desc').textContent=(D.study?k:'当前图片')+'　'+B.w+' × '+B.h+' px'+(labelled?'　参考 '+B.pts.length+' 处':'　无参考标签');
+ el('keyref').hidden=el('reflabel').hidden=!labelled;
+ draw('a',L,B,A);draw('b',R,B,C);
+ const n=who=>C.p.filter(p=>p[2]===who).length;
+ const missed=labelled?'　右图尚未配到 '+(B.pts.length-C.h)+' 个参考点。':'';
+ let delta=labelled?C.h-A.h:0;
+ let d=labelled?('　比左图'+(delta>0?'多中 '+delta+' 处':delta<0?'少中 '+(-delta)+' 处':'命中数相同')+'。'):'';
+ el('details').innerHTML='<b>右图</b>　两路吻合 '+n('both')+'　几何 '+n('geometry')+'　学生 '+n('student')+d+missed;
+ for(const b of document.querySelectorAll('[data-cmp]'))b.classList.toggle('on',b.dataset.cmp===L+','+R);
+ let msg='优先清单为空时仍可能有筋，请检查保留候选。几何线段用于解释证据，坐标为原图像素。';
+ if(D.study)msg='命中按原图 12 px 内一对一配对。多数图片仅有局部目视标注，未配对的候选仍需核对。'+msg;
+ el('help').textContent=msg+'仅供目视复核。';
+ if(!D.study)return;
+ let ids=names.filter(key=>D.boards[key].group===B.group);
+ let avg=(key,m)=>seeds.reduce((r,t)=>r+D.models[t][key][m].h,0)/seeds.length;
+ function total(m){return ids.reduce((z,key)=>z+avg(key,m),0).toFixed(1)}
+ const shown=B.group==='negative3'||B.group==='R05'?['cut70','priority']:['student','joint'];
+ let prefix=D.labels[B.group]+'　·　';
+ if(!labelled)prefix+='仅展示报出位置';
+ else if(shown[1]==='priority')prefix+='无筋板请对照优先清单的报出量，固定前 12 项会强行报点';
+ else prefix+='固定每图前 12 项，三个起点均值　学生 '+total('student')+' → 联合 '+total('joint')+'　·　点下方切换照片';
+ el('scoreline').textContent=prefix;
+ el('stripe').replaceChildren();
+ for(let key of ids){
+  let b=document.createElement('button');b.className=key===k?'on':'';
+  const small=labelled&&shown[1]==='joint'?avg(key,'student').toFixed(1)+' → '+avg(key,'joint').toFixed(1):'点击查看';
+  b.innerHTML=key+'<small>'+small+'</small>';b.onclick=()=>{el('board').value=key;renew()};el('stripe').append(b)
+ }
+}
+function renew(){zoom=null;paint()}
+function step(delta){el('board').selectedIndex=(el('board').selectedIndex+delta+names.length)%names.length;renew()}
+el('board').onchange=renew;el('back').onclick=()=>step(-1);el('next').onclick=()=>step(1);
+el('reset').onclick=renew;
+for(const id of ['seed','left','right','ref','trace','marks'])el(id).onchange=paint;
+for(const b of document.querySelectorAll('[data-cmp]'))b.onclick=()=>{let [l,r]=b.dataset.cmp.split(',');el('left').value=l;el('right').value=r;paint()};
+for(const id of ['a','b'])el(id).onclick=e=>{zoom=zoom?null:screen(el(id),e);paint()};
+window.addEventListener('keydown',e=>{if(e.key==='Escape')renew();if(e.target.tagName!=='SELECT'&&e.key==='ArrowRight')step(1);if(e.target.tagName!=='SELECT'&&e.key==='ArrowLeft')step(-1)});
+let resize;window.onresize=()=>{clearTimeout(resize);resize=setTimeout(paint,90)};
+paint()
+</script></body></html>

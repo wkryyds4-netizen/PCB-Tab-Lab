@@ -1,0 +1,6 @@
+# Inference and offline inspection. Tested with Python 3.14 on Windows x64.
+numpy==2.4.6
+opencv-python-headless==5.0.0.93
+Pillow==12.2.0
+scipy==1.18.0
+torch==2.13.0

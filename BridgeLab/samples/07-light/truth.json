@@ -1,0 +1,46 @@
+{
+  "name": "红板浅色槽底",
+  "scale": 0.1,
+  "tabs": [
+    {
+      "center": [
+        544.5,
+        84.5
+      ],
+      "angle": 0,
+      "kind": "solid",
+      "slot_px": 14,
+      "gap_px": 26
+    },
+    {
+      "center": [
+        284.5,
+        84.5
+      ],
+      "angle": 0,
+      "kind": "perforated",
+      "slot_px": 14,
+      "gap_px": 32
+    },
+    {
+      "center": [
+        512.5,
+        434.5
+      ],
+      "angle": 0,
+      "kind": "solid",
+      "slot_px": 14,
+      "gap_px": 28
+    },
+    {
+      "center": [
+        305.5,
+        434.5
+      ],
+      "angle": 0,
+      "kind": "solid",
+      "slot_px": 14,
+      "gap_px": 24
+    }
+  ]
+}

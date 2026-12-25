@@ -1,0 +1,17 @@
+{
+  "SchemaVersion": 1,
+  "Source": "离线示例 · 人工构造的四条侧边连接筋",
+  "BoardName": "PANEL-04",
+  "Width": 200,
+  "Height": 120,
+  "Unit": "mm",
+  "Origin": "LowerLeft",
+  "XAxis": "Right",
+  "YAxis": "Up",
+  "Candidates": [
+    { "Id": "B01", "From": { "X": 22, "Y": 78 }, "To": { "X": 22, "Y": 86 }, "Confidence": 0.98 },
+    { "Id": "B02", "From": { "X": 178, "Y": 78 }, "To": { "X": 178, "Y": 86 }, "Confidence": 0.91 },
+    { "Id": "B03", "From": { "X": 22, "Y": 34 }, "To": { "X": 22, "Y": 42 }, "Confidence": 0.87 },
+    { "Id": "B04", "From": { "X": 178, "Y": 34 }, "To": { "X": 178, "Y": 42 }, "Confidence": 0.72 }
+  ]
+}

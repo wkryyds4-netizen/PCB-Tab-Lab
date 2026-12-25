@@ -1,0 +1,36 @@
+{
+  "name": "紫板旋转 23°",
+  "scale": 0.1,
+  "tabs": [
+    {
+      "center": [
+        619.173367,
+        256.941501
+      ],
+      "angle": 23,
+      "kind": "solid",
+      "slot_px": 16,
+      "gap_px": 26
+    },
+    {
+      "center": [
+        178.355289,
+        251.247511
+      ],
+      "angle": 113,
+      "kind": "perforated",
+      "slot_px": 16,
+      "gap_px": 36
+    },
+    {
+      "center": [
+        324.680264,
+        492.60824
+      ],
+      "angle": 23,
+      "kind": "solid",
+      "slot_px": 16,
+      "gap_px": 34
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "蓝板单筋环槽",
+  "scale": 0.1,
+  "tabs": [
+    {
+      "center": [
+        481.5,
+        434.5
+      ],
+      "angle": 0,
+      "kind": "solid",
+      "slot_px": 20,
+      "gap_px": 38
+    }
+  ]
+}

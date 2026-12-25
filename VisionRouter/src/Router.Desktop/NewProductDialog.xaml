@@ -1,0 +1,62 @@
+<Window x:Class="Router.Desktop.NewProductDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="新建产品 · 板面定义" WindowStartupLocation="CenterOwner" Width="990" Height="646"
+        Background="#EDF2F8" Foreground="#152842" FontFamily="Microsoft YaHei UI" FontSize="14">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Theme.xaml"/></ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+    <Viewbox>
+        <Grid x:Name="Sheet" Width="968" Height="594" Background="#EDF2F8">
+            <Grid.RowDefinitions><RowDefinition Height="78"/><RowDefinition/><RowDefinition Height="86"/></Grid.RowDefinitions>
+            <Grid.ColumnDefinitions><ColumnDefinition Width="480"/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Margin="24,0">
+                <Path Data="{StaticResource Pcb}" Style="{StaticResource Icon}"/>
+                <TextBlock Text="新建产品" FontSize="21" FontWeight="SemiBold"/>
+                <TextBlock Text="01   板面定义     /     02   视觉编程" Margin="24,0,0,0" Foreground="#215ACB"/>
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="整板尺寸包含工艺边   ·   单位 mm" Style="{StaticResource Small}" HorizontalAlignment="Right" Margin="20,0"/>
+            <Border Grid.Row="1" Style="{StaticResource Pane}" Margin="20,0,6,0" Padding="24,18">
+                <StackPanel>
+                    <TextBlock Text="产品名称" Style="{StaticResource Field}"/>
+                    <TextBox x:Name="ProductName" MaxLength="44" AutomationProperties.Name="新产品名称"/>
+                    <Grid Margin="0,16,0,14">
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <StackPanel><TextBlock Style="{StaticResource Field}" Text="整板宽度 X"/><TextBox x:Name="BoardWidth" Text="200" AutomationProperties.Name="整板宽度"/></StackPanel>
+                        <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource Field}" Text="整板高度 Y"/><TextBox x:Name="BoardHeight" Text="120" AutomationProperties.Name="整板高度"/></StackPanel>
+                    </Grid>
+                    <DockPanel Margin="0,0,0,3">
+                        <Button DockPanel.Dock="Right" x:Name="Propose" Click="ProposeClick" Style="{StaticResource Flat}" Height="32" Content="按尺寸建议" Foreground="#1557EB"/>
+                        <TextBlock Text="定位 Mark" FontSize="16" FontWeight="SemiBold"/>
+                    </DockPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="80"/><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="24"/><RowDefinition Height="50"/><RowDefinition Height="50"/><RowDefinition Height="50"/></Grid.RowDefinitions>
+                        <TextBlock Grid.Column="1" Style="{StaticResource Small}" Text="X 坐标"/>
+                        <TextBlock Grid.Column="3" Style="{StaticResource Small}" Text="Y 坐标"/>
+                        <TextBlock Grid.Row="1" Text="A   基准"/><TextBox Grid.Row="1" Grid.Column="1" Text="10" x:Name="Ax" AutomationProperties.Name="A X"/><TextBox Grid.Row="1" Grid.Column="3" Text="10" x:Name="Ay" AutomationProperties.Name="A Y"/>
+                        <TextBlock Grid.Row="2" Text="B   方向"/><TextBox Grid.Row="2" Grid.Column="1" Text="190" x:Name="Bx" AutomationProperties.Name="B X"/><TextBox Grid.Row="2" Grid.Column="3" Text="10" x:Name="By" AutomationProperties.Name="B Y"/>
+                        <TextBlock Grid.Row="3" Text="C   校验"/><TextBox Grid.Row="3" Grid.Column="1" Text="18" x:Name="Cx" AutomationProperties.Name="C X"/><TextBox Grid.Row="3" Grid.Column="3" Text="110" x:Name="Cy" AutomationProperties.Name="C Y"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Pane}" Margin="8,0,20,0" Padding="22,20">
+                <StackPanel>
+                    <TextBlock Text="确认板面方向" Style="{StaticResource Hdr}"/>
+                    <Border Margin="0,14,0,12" Background="#F1F5FA" CornerRadius="6">
+                        <Canvas x:Name="Drawing" Width="406" Height="246"/>
+                    </Border>
+                    <TextBlock Style="{StaticResource Small}" Text="面向正面，原点在整板左下角。请按图纸核对坐标。"/>
+                    <TextBlock x:Name="Parameters" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="#22519A" LineHeight="21"/>
+                </StackPanel>
+            </Border>
+            <TextBlock Grid.Row="2" Grid.ColumnSpan="2" x:Name="Feedback" Margin="24,0,346,0" TextWrapping="Wrap" LineHeight="22"/>
+            <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,20,0">
+                <Button Content="取消" IsCancel="True" Width="88" Margin="0,0,10,0"/>
+                <Button x:Name="Next" Content="下一步   视觉编程  →" Style="{StaticResource Primary}" Width="188" Click="Accept"/>
+            </StackPanel>
+        </Grid>
+    </Viewbox>
+</Window>

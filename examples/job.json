@@ -1,0 +1,9 @@
+{
+  "image": "BridgeLab/samples/01-panel/top.png",
+  "mode": "top",
+  "scale": 0,
+  "tool": 1.6,
+  "maxGap": 0,
+  "sensitivity": 0,
+  "checkOpenings": true
+}

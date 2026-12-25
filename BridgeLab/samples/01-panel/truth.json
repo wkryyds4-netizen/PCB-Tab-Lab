@@ -1,0 +1,166 @@
+{
+  "name": "绿油四联拼板",
+  "scale": 0.1,
+  "tabs": [
+    {
+      "center": [
+        344.5,
+        90.5
+      ],
+      "angle": 0,
+      "kind": "perforated",
+      "slot_px": 18,
+      "gap_px": 36
+    },
+    {
+      "center": [
+        675.5,
+        273.5
+      ],
+      "angle": 90,
+      "kind": "solid",
+      "slot_px": 18,
+      "gap_px": 28
+    },
+    {
+      "center": [
+        438.5,
+        410.5
+      ],
+      "angle": 0,
+      "kind": "solid",
+      "slot_px": 18,
+      "gap_px": 34
+    },
+    {
+      "center": [
+        105.5,
+        231.5
+      ],
+      "angle": 90,
+      "kind": "perforated",
+      "slot_px": 18,
+      "gap_px": 32
+    },
+    {
+      "center": [
+        1003.5,
+        90.5
+      ],
+      "angle": 0,
+      "kind": "perforated",
+      "slot_px": 18,
+      "gap_px": 36
+    },
+    {
+      "center": [
+        1334.5,
+        273.5
+      ],
+      "angle": 90,
+      "kind": "solid",
+      "slot_px": 18,
+      "gap_px": 28
+    },
+    {
+      "center": [
+        1097.5,
+        410.5
+      ],
+      "angle": 0,
+      "kind": "solid",
+      "slot_px": 18,
+      "gap_px": 34
+    },
+    {
+      "center": [
+        764.5,
+        231.5
+      ],
+      "angle": 90,
+      "kind": "perforated",
+      "slot_px": 18,
+      "gap_px": 32
+    },
+    {
+      "center": [
+        344.5,
+        489.5
+      ],
+      "angle": 0,
+      "kind": "perforated",
+      "slot_px": 18,
+      "gap_px": 36
+    },
+    {
+      "center": [
+        675.5,
+        672.5
+      ],
+      "angle": 90,
+      "kind": "solid",
+      "slot_px": 18,
+      "gap_px": 28
+    },
+    {
+      "center": [
+        438.5,
+        809.5
+      ],
+      "angle": 0,
+      "kind": "solid",
+      "slot_px": 18,
+      "gap_px": 34
+    },
+    {
+      "center": [
+        105.5,
+        630.5
+      ],
+      "angle": 90,
+      "kind": "perforated",
+      "slot_px": 18,
+      "gap_px": 32
+    },
+    {
+      "center": [
+        1003.5,
+        489.5
+      ],
+      "angle": 0,
+      "kind": "perforated",
+      "slot_px": 18,
+      "gap_px": 36
+    },
+    {
+      "center": [
+        1334.5,
+        672.5
+      ],
+      "angle": 90,
+      "kind": "solid",
+      "slot_px": 18,
+      "gap_px": 28
+    },
+    {
+      "center": [
+        1097.5,
+        809.5
+      ],
+      "angle": 0,
+      "kind": "solid",
+      "slot_px": 18,
+      "gap_px": 34
+    },
+    {
+      "center": [
+        764.5,
+        630.5
+      ],
+      "angle": 90,
+      "kind": "perforated",
+      "slot_px": 18,
+      "gap_px": 32
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "同色治具与亮支撑柱",
+  "scale": 0.1,
+  "tabs": [
+    {
+      "center": [
+        704.5,
+        235.5
+      ],
+      "angle": 90,
+      "kind": "solid",
+      "slot_px": 18,
+      "gap_px": 30
+    },
+    {
+      "center": [
+        94.5,
+        307.5
+      ],
+      "angle": 90,
+      "kind": "perforated",
+      "slot_px": 18,
+      "gap_px": 36
+    },
+    {
+      "center": [
+        337.5,
+        434.5
+      ],
+      "angle": 0,
+      "kind": "solid",
+      "slot_px": 18,
+      "gap_px": 38
+    }
+  ],
+  "occlusions": [
+    {
+      "center": [
+        245.5,
+        84.5
+      ],
+      "kind": "同色支撑块",
+      "span_px": 36
+    },
+    {
+      "center": [
+        566,
+        435
+      ],
+      "kind": "亮金属柱",
+      "span_px": 46
+    }
+  ]
+}
