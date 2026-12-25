@@ -4,7 +4,7 @@
 
 本项目让一个 **106 万参数的视觉模型**和 **BridgeLab 槽口几何算法**看同一张板。模型寻找像连接筋的局部外观，几何算法沿预铣槽寻找相向的槽端。两路结果用于调整候选顺序、补充漏点，并保留每个位置的判断依据。实体筋和邮票孔筋都可以成为候选。
 
-[快速使用](docs/usage.md) · [工作原理](docs/principles.md) · [实验记录](docs/results.md) · [局限与后续计划](docs/roadmap.md) · [模型与数据范围](models/README.md)
+[快速使用](docs/usage.md) · [工作原理](docs/principles.md) · [实验记录](docs/results.md) · [局限与后续计划](docs/roadmap.md) · [模型与数据范围](models/README.md) · [MITNC-1.0](LICENSE)
 
 ![四联模拟板离线核对页，左图为视觉模型前 12 项，右图为两路联合排序前 12 项](docs/review.png)
 
@@ -52,4 +52,12 @@ python -m venv .venv
 - 初次使用可先看[操作步骤、结果字段和常见问题](docs/usage.md)。
 - 研究者可从[网络结构和槽端配对](docs/principles.md)读到[预训练、使用中学习和对照试验](docs/results.md)。
 - 工程开发可查阅 [BridgeLab 设计](BridgeLab/docs/design.md)、[VisionRouter 图文手册](VisionRouter/docs/manual-v04/使用与开发手册.md)和[后续验证计划](docs/roadmap.md)。
-- [模型、数据与发布说明](models/README.md)列出权重版本、资料来源和使用边界。当前仓库未指定开源许可证。
+- [模型、数据与发布说明](models/README.md)列出权重版本、资料来源和使用边界。
+
+## 许可
+
+本项目采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)，标识为 `LicenseRef-MITNC-1.0`。许可覆盖本仓库中项目有权授权的原创代码、文档、合成样例与标签、统计表和随包模型权重。第三方依赖和素材沿用各自的许可。
+
+**NC 指 No Claude。** 第 2 条排除了 Anthropic、其关联方及条款界定的代理人和自动化系统。其他使用者遵守条款即可使用、修改、分发和商用。独立用户为自身目的选用工具，不会因此授予 Anthropic 留存、训练或评测本项目内容的权利。
+
+再分发时请保留版权声明和许可全文。衍生作品也须遵守第 2 条。由于许可限定了授权对象，不符合 [OSI 开源定义第 5 条](https://opensource.org/osd)，本项目以“源码可用”（source-available）方式发布。具体条款以仓库内的英文许可为准。
